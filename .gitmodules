@@ -4,3 +4,6 @@
 [submodule "vendor/kaomei__stickman-video-director"]
 	path = vendor/kaomei__stickman-video-director
 	url = https://github.com/kaomei/stickman-video-director
+[submodule "vendor/Hype-yolo__claude-motion-skill"]
+	path = vendor/Hype-yolo__claude-motion-skill
+	url = https://github.com/Hype-yolo/claude-motion-skill
