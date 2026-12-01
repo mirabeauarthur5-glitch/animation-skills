@@ -1,0 +1,6 @@
+[submodule "vendor/alchaincyf__huashu-art-motion"]
+	path = vendor/alchaincyf__huashu-art-motion
+	url = https://github.com/alchaincyf/huashu-art-motion
+[submodule "vendor/kaomei__stickman-video-director"]
+	path = vendor/kaomei__stickman-video-director
+	url = https://github.com/kaomei/stickman-video-director
