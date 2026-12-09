@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Modèle — pub d'app mobile — 20 s</title>
+<!-- Émojis animés utilisés (fichiers dans assets/emoji-animes/lottie/) -->
+<meta name="lotties" content="money-with-wings,party-popper,sparkles">
+<link rel="stylesheet" href="../../moteur/kit.css">
+<style>
+/* ====== MARQUE : police et couleurs mesurées sur l'enregistrement (à remplacer) ====== */
+@font-face { font-family: P; src: url('../../assets/polices/poppins/poppins-latin-400-normal.woff2'); font-weight: 400; }
+@font-face { font-family: P; src: url('../../assets/polices/poppins/poppins-latin-500-normal.woff2'); font-weight: 500; }
+@font-face { font-family: P; src: url('../../assets/polices/poppins/poppins-latin-600-normal.woff2'); font-weight: 600; }
+@font-face { font-family: P; src: url('../../assets/polices/poppins/poppins-latin-700-normal.woff2'); font-weight: 700; }
+@font-face { font-family: P; src: url('../../assets/polices/poppins/poppins-latin-800-normal.woff2'); font-weight: 800; }
+@font-face { font-family: P; src: url('../../assets/polices/poppins/poppins-latin-ext-500-normal.woff2'); font-weight: 500; unicode-range: U+0100-024F; }
+:root {
+  --main: #0E5C4A;   /* couleur principale de l'app (en-têtes, boutons) */
+  --deep: #083B30;   /* version foncée (titres) */
+  --acc: #FFC531;    /* couleur d'accent (pastilles, icônes d'en-tête) */
+  --g1: #E9ECEB; --g2: #F3F5F4;   /* gris de fond des écrans */
+  --ok: #CDEFD9;     /* fond du message de succès */
+}
+body { font-family: P, sans-serif; }
+#bg { position: absolute; inset: 0; background: radial-gradient(1300px 1300px at 50% 45%, #FFFFFF 0%, #EEF3F1 50%, #DCE6E2 100%); }
+.blob { position: absolute; border-radius: 50%; }
+/* titres (K.kinetic : *mot* = accent) */
+.kin { font-family: P, sans-serif; font-weight: 800; letter-spacing: -0.045em; color: var(--deep); font-size: 92px; }
+.kin .acc { font-family: P, sans-serif; font-style: normal; font-weight: 800; letter-spacing: -0.045em; color: var(--main); font-size: 1em;
+  background: linear-gradient(transparent 64%, var(--acc) 64%, var(--acc) 92%, transparent 92%); padding: 0 6px; }
+#hook .kin { font-size: 128px; }
+#hook .kin .acc { background: var(--main); color: #fff; border-radius: 26px; padding: 0 22px 8px; }
+#end .kin { font-size: 116px; color: #fff; }
+#end .kin .acc { background: none; color: var(--acc); padding: 0; }
+
+/* téléphone : l'écran fait 480 x 1066, l'échelle des images repères (scripts/extraire-reperes.sh) */
+#cam { position: absolute; inset: 0; perspective: 2400px; perspective-origin: 540px 1000px; }
+#phone { position: absolute; left: 0; top: 0; width: 508px; height: 1094px; border-radius: 62px; background: linear-gradient(145deg, #26302d, #0b1412 55%, #1b2724);
+  box-shadow: 0 80px 160px rgba(10, 50, 40, .35), 0 25px 50px rgba(10, 50, 40, .25), inset 0 0 0 2px rgba(255,255,255,.12); }
+#scr { position: absolute; left: 14px; top: 14px; width: 480px; height: 1066px; border-radius: 48px; overflow: hidden; background: #fff; }
+.L { position: absolute; left: 0; top: 0; width: 480px; height: 1066px; overflow: hidden; background: #fff; }
+.L * { position: absolute; }
+/* indispensable : sinon les <br>, <b>, <span> du texte deviennent absolus et le texte se superpose */
+.L br, .L b, .L span, #sheet br, #sheet b, #sheet span { position: static; }
+.ic { display: block; }
+.ic svg { width: 100%; height: 100%; display: block; }
+.hdr { left: 0; top: 0; width: 480px; background: var(--main); }
+.title { left: 0; width: 480px; text-align: center; color: #fff; font-size: 20px; font-weight: 600; }
+.card { background: #fff; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+.lbl13 { font-size: 13px; color: var(--main); text-align: center; line-height: 1.25; font-weight: 500; }
+.field { border: 1.6px solid #222; border-radius: 10px; background: #fff; }
+.fl { font-size: 20px; color: #222; font-weight: 500; white-space: nowrap; }
+.btn { border-radius: 30px; text-align: center; color: #fff; font-size: 18px; font-weight: 600; letter-spacing: .06em; }
+.skel { background: #EDEDED; border-radius: 14px; overflow: hidden; }
+.skel i { left: 0; top: 0; width: 240px; height: 100%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.75), rgba(255,255,255,0)); }
+#sb { position: absolute; left: 0; top: 0; width: 480px; height: 38px; color: #fff; font-size: 15px; font-weight: 600; z-index: 50; }
+/* clavier numérique Android */
+#kb { position: absolute; left: 0; top: 705px; width: 480px; height: 361px; background: #1E252B; z-index: 30; }
+#kb .k2 { position: absolute; width: 104px; height: 58px; border-radius: 14px; background: #3A434B; color: #fff; text-align: center; }
+#kb .k2 b { position: absolute; left: 0; right: 0; top: 6px; font-size: 30px; font-weight: 500; }
+#kb .k2 s { position: absolute; right: 12px; top: 22px; font-size: 11px; text-decoration: none; color: #c9d1d8; }
+#kb .sp { background: #2C343B; }
+/* fenêtre de code secret, chargement, message de succès */
+#dim { position: absolute; inset: 0; background: #000; z-index: 35; }
+#sheet { position: absolute; left: 0; top: 524px; width: 480px; height: 560px; background: #fff; border-radius: 26px 26px 0 0; z-index: 36; }
+#sheet * { position: absolute; }
+#spin { position: absolute; width: 34px; height: 34px; z-index: 37; }
+#toastOk { position: absolute; left: 26px; top: 954px; width: 428px; height: 78px; border-radius: 10px; background: var(--ok); z-index: 40; }
+#toastOk * { position: absolute; }
+/* doigt qui touche l'écran */
+.touch { position: absolute; left: 0; top: 0; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: rgba(20, 35, 45, .28); border: 3px solid rgba(255,255,255,.95);
+  box-shadow: 0 4px 14px rgba(0,0,0,.25); z-index: 60; }
+.touchR { position: absolute; left: 0; top: 0; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; border: 3px solid rgba(20,35,45,.35); z-index: 59; }
+/* accroche et carton de fin (left/top à 0 : K.place positionne par le centre) */
+#hook, #end { position: absolute; inset: 0; }
+#hook { background: var(--acc); }
+#end { background: var(--main); }
+#end .pill { position: absolute; left: 0; top: 0; width: 760px; height: 130px; border-radius: 65px; background: var(--acc); color: var(--deep); font-size: 46px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+#end .stores { position: absolute; left: 0; top: 0; width: 1080px; display: flex; justify-content: center; gap: 46px; color: #D7EDE6; font-size: 34px; font-weight: 500; }
+#end .stores span { display: flex; align-items: center; gap: 14px; }
+#end .stores i { width: 40px; height: 40px; display: block; }
+#end .note { position: absolute; left: 0; top: 0; width: 1080px; text-align: center; color: #9CC7BA; font-size: 26px; font-weight: 500; }
+.appicon { position: absolute; left: 0; top: 0; width: 250px; height: 250px; border-radius: 56px; background: var(--main); color: var(--acc);
+  display: flex; align-items: center; justify-content: center; font-size: 130px; font-weight: 800; letter-spacing: -0.06em; box-shadow: 0 24px 50px rgba(10,50,40,.35); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div class="blob" id="b1" style="width:900px;height:900px;background:radial-gradient(circle, rgba(255,197,49,.42), rgba(255,197,49,0) 68%)"></div>
+  <div class="blob" id="b2" style="width:1100px;height:1100px;background:radial-gradient(circle, rgba(14,92,74,.22), rgba(14,92,74,0) 68%)"></div>
+  <div id="cam"><div id="phone"><div id="scr"></div></div></div>
+</div>
+<script src="../../moteur/vendor/lottie.min.js"></script>
+<script src="../../moteur/kit.js"></script>
+<script src="icones.js"></script>
+<script>
+const { clamp, lerp, seg, spring, eOut, eIn, eInOut, place, show } = K;
+const DUR = 20;
+const CUES = [];
+const cue = (t, type) => CUES.push([+t.toFixed(3), type]);
+const eOutQ = p => 1 - Math.pow(1 - p, 4);
+const $ = (html, parent) => { const d = document.createElement('div'); d.innerHTML = html.trim(); const e = d.firstChild; parent.appendChild(e); return e; };
+const ic = (name, x, y, s, color) => `<div class="ic" style="left:${x - s / 2}px;top:${y - s / 2}px;width:${s}px;height:${s}px;color:${color}">${IC[name]}</div>`;
+const fmt = n => n.toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g, ' ');
+
+/* ============ MARQUE ET DONNÉES FICTIVES (jamais les vraies données de l'enregistrement) ============ */
+const APP = { nom: 'MonApp', initiale: 'M', devise: 'FCFA', cta: 'Télécharge MonApp' };
+const ME = { num: '06 000 12 34', solde: 85000 };
+const DEST = { nom: 'Maman Awa', initiales: 'MA', num: '069990011' };
+const MONTANT = '10000';
+
+/* ============ TEMPS CLÉS : tout le minutage est ici ============ */
+const T = {
+  hookTap: 2.2, phoneIn: 2.25, homeIn: 3.4, eye: 5.0,
+  tileSend: 6.4, formIn: 6.6, tapNum: 7.0, numStart: 7.3, tapMontant: 8.2, montantStart: 8.35, tapOk: 9.0,
+  tapSuivant: 9.4, sheet: 9.55, pin: 9.95, conf: 10.45, recu: 11.0, okToast: 11.3,
+  out: 15.6, endIn: 15.75,
+};
+
+const stage = document.getElementById('stage'), scr = document.getElementById('scr'), phone = document.getElementById('phone');
+
+/* ============ barre d'état ============ */
+$(`<div id="sb"><div style="position:absolute;left:26px;top:10px">18:42</div>
+  <div style="position:absolute;right:24px;top:12px;display:flex;gap:7px;align-items:center">
+   <svg width="18" height="14" viewBox="0 0 18 14"><path d="M9 13.5 0.6 4.6a12 12 0 0 1 16.8 0z" fill="#fff"/></svg>
+   <svg width="16" height="14" viewBox="0 0 16 14"><rect x="0" y="9" width="3" height="5" rx="1" fill="#fff"/><rect x="4.3" y="6" width="3" height="8" rx="1" fill="#fff"/><rect x="8.6" y="3" width="3" height="11" rx="1" fill="#fff"/><rect x="12.9" y="0" width="3" height="14" rx="1" fill="#fff"/></svg>
+   <svg width="26" height="13" viewBox="0 0 26 13"><rect x=".7" y=".7" width="22" height="11.6" rx="3.2" fill="none" stroke="#fff" stroke-width="1.4"/><rect x="2.6" y="2.6" width="15" height="7.8" rx="1.6" fill="#fff"/><rect x="23.8" y="4" width="1.8" height="5" rx=".8" fill="#fff"/></svg>
+  </div></div>`, scr);
+
+/* ============ ÉCRANS (coordonnées mesurées sur les images repères, écran 480 x 1066) ============ */
+const L = {};
+const layer = (name, bg = '#fff') => (L[name] = $(`<div class="L" style="background:${bg}"></div>`, scr));
+const header = (parent, title, h = 158, ty = 92, x = true) => {
+  $(`<div class="hdr" style="height:${h}px"></div>`, parent);
+  if (title) $(`<div class="title" style="top:${ty}px">${title}</div>`, parent);
+  $(ic('chevron-left', 37, ty + 15, 30, 'var(--acc)'), parent);
+  if (x) $(ic('x', 446, ty + 15, 28, 'var(--acc)'), parent);
+};
+
+/* --- chargement (squelette qui scintille) --- */
+layer('skel');
+$(`<div class="hdr" style="height:118px"></div>`, L.skel);
+const skels = [198, 313, 427, 541, 655].map(y => $(`<div class="skel" style="left:23px;top:${y}px;width:434px;height:94px"><i></i></div>`, L.skel));
+
+/* --- accueil : solde masqué, œil, raccourcis --- */
+layer('home', 'var(--g1)');
+$(`<div style="left:0;top:0;width:480px;height:500px;background:#fff"></div>`, L.home);
+$(`<div class="hdr" style="height:330px;border-radius:0 0 50% 50% / 0 0 26px 26px"></div>`, L.home);
+$(ic('circle-user-round', 45, 87, 34, '#fff'), L.home);
+$(`<div style="left:212px;top:68px;width:56px;height:56px;border-radius:14px;background:var(--acc);color:var(--main);font-size:32px;font-weight:800;text-align:center;line-height:56px">${APP.initiale}</div>`, L.home);
+$(ic('bell', 430, 88, 32, 'var(--acc)'), L.home);
+const hCard = $(`<div class="card" style="left:27px;top:176px;width:427px;height:207px"></div>`, L.home);
+$(`<div style="left:0;top:22px;width:427px;text-align:center;font-size:17px;color:var(--main);font-weight:500">${ME.num}</div>`, hCard);
+const hAmt = $(`<div style="left:0;top:52px;width:427px;text-align:center;font-size:29px;color:var(--main);font-weight:700">****** ${APP.devise}</div>`, hCard);
+const hEyeOff = $(ic('eye-off', 385, 73, 32, 'var(--main)'), hCard);
+const hEye = $(ic('eye', 385, 73, 32, 'var(--main)'), hCard);
+$(`<div style="left:16px;top:114px;width:395px;height:1px;background:#eee"></div>`, hCard);
+[['banknote-arrow-down', 'Dépôt', 71], ['banknote-arrow-up', 'Retrait', 213], ['arrow-left-right', 'Relevés', 356]].forEach(([n, l, x]) => {
+  $(ic(n, x, 152, 26, 'var(--main)'), hCard);
+  $(`<div class="lbl13" style="left:${x - 50}px;top:172px;width:100px">${l}</div>`, hCard);
+});
+const tile = (parent, x, y, icon, label) => {
+  $(`<div class="card" style="left:${x - 42}px;top:${y}px;width:84px;height:84px;box-shadow:0 3px 8px rgba(0,0,0,.05)"></div>`, parent);
+  $(ic(icon, x, y + 42, 32, 'var(--main)'), parent);
+  $(`<div class="lbl13" style="left:${x - 56}px;top:${y + 98}px;width:112px">${label}</div>`, parent);
+};
+$(`<div style="left:27px;top:430px;font-size:15px;font-weight:500;color:#333">Favoris</div>`, L.home);
+$(`<div style="left:37px;top:470px;width:60px;height:60px;border-radius:50%;background:#fff;color:var(--main);font-size:20px;font-weight:700;text-align:center;line-height:60px;box-shadow:0 3px 8px rgba(0,0,0,.06)">${DEST.initiales}</div>`, L.home);
+[[67, 'send', 'Envoyer'], [181, 'wifi', 'Forfaits'], [296, 'phone-call', 'Crédit'], [410, 'store', 'Marchand']].forEach(([x, i, l]) => tile(L.home, x, 600, i, l));
+$(`<div style="left:0;top:963px;width:480px;height:103px;background:#fff;box-shadow:0 -4px 14px rgba(0,0,0,.06)"></div>`, L.home);
+[['house', 'Accueil', 60], ['send', 'Envoyer', 180], ['gift', 'Offres', 300], ['ellipsis', 'Plus', 420]].forEach(([n, l, x], i) => {
+  $(ic(n, x, 1005, 26, i ? '#666' : 'var(--main)'), L.home);
+  $(`<div style="left:${x - 40}px;top:1024px;width:80px;text-align:center;font-size:12px;color:${i ? '#666' : 'var(--main)'}">${l}</div>`, L.home);
+});
+
+/* --- formulaire : champs à étiquette flottante + clavier --- */
+layer('form');
+header(L.form, 'Envoyer de l\'argent');
+const field = (y, label, right) => {
+  const f = $(`<div class="field" style="left:25px;top:${y}px;width:428px;height:104px"></div>`, L.form);
+  f._lab = $(`<div class="fl" style="left:26px;top:36px;background:#fff;padding:0 6px">${label}</div>`, f);
+  f._val = $(`<div class="fl" style="left:30px;top:36px;font-size:21px;color:#111"></div>`, f);
+  if (right) $(right, f);
+  return f;
+};
+const fNum = field(214, 'Numéro de mobile *', ic('user-round-plus', 372, 52, 28, '#222'));
+const fMon = field(357, 'Montant *', `<div class="fl" style="right:22px;top:36px;font-weight:600">${APP.devise}</div>`);
+$(`<div style="right:30px;top:470px;font-size:15px;color:#222">Solde disponible : ${fmt(ME.solde)} ${APP.devise}</div>`, L.form);
+const fBtn = $(`<div class="btn" style="left:27px;top:560px;width:426px;height:56px;line-height:56px;background:#AEAEAE">SUIVANT</div>`, L.form);
+const kb = $(`<div id="kb"></div>`, L.form);
+$(`<div style="position:absolute;left:0;top:0;width:480px;height:58px">${ic('images', 40, 30, 24, '#c9d1d8')}${ic('message-square-text', 120, 30, 24, '#c9d1d8')}${ic('globe', 200, 30, 24, '#c9d1d8')}${ic('mic', 440, 30, 24, '#c9d1d8')}</div>`, kb);
+const KEYS = {};
+[['1', '', 0, 0], ['2', 'ABC', 1, 0], ['3', 'DEF', 2, 0], ['-', '', 3, 0, 1], ['4', 'GHI', 0, 1], ['5', 'JKL', 1, 1], ['6', 'MNO', 2, 1], ['␣', '', 3, 1, 1], ['7', 'PQRS', 0, 2], ['8', 'TUV', 1, 2], ['9', 'WXYZ', 2, 2], ['⌫', '', 3, 2, 1], ['*#', '', 0, 3, 1], ['0', '+', 1, 3], ['.', '', 2, 3, 1], ['✓', '', 3, 3, 1]].forEach(([k, s, c, r, sp]) => {
+  KEYS[k] = $(`<div class="k2 ${sp ? 'sp' : ''}" style="left:${12 + c * 116}px;top:${72 + r * 70}px"><b>${k}</b><s>${s}</s></div>`, kb);
+});
+KEYS['✓'].innerHTML = `<div style="position:absolute;left:38px;top:15px;width:28px;height:28px;color:#fff">${IC.check}</div>`;
+
+/* --- reçu --- */
+layer('recu');
+header(L.recu, 'Détails de la transaction', 158, 92, false);
+const rc = $(`<div class="card" style="left:27px;top:188px;width:424px;height:520px"></div>`, L.recu);
+let ry0 = 40;
+[['Date et heure', '09 déc. 2026 | 18:42'], ['Destinataire', DEST.nom], ['Numéro', '06 999 00 11'], ['ID de la transaction', '5501234987']].forEach(([l, v]) => {
+  $(`<div style="left:30px;top:${ry0}px;font-size:16.5px;color:#555">${l}</div>`, rc);
+  $(`<div style="right:28px;top:${ry0}px;font-size:16.5px;color:#222;font-weight:500">${v}</div>`, rc); ry0 += 64;
+});
+const rg = $(`<div style="left:16px;top:330px;width:392px;height:160px;border-radius:10px;background:var(--g2)"></div>`, rc);
+$(`<div style="left:20px;top:22px;font-size:16.5px;color:#444">Montant</div><div style="right:20px;top:22px;font-size:16.5px;color:#222">${fmt(+MONTANT)} ${APP.devise}</div>`, rg);
+$(`<div style="left:20px;top:66px;font-size:16.5px;color:#444">Frais</div>`, rg); $(`<div style="right:20px;top:66px;font-size:16.5px;color:#222">0 ${APP.devise}</div>`, rg);
+$(`<div style="left:20px;top:110px;font-size:20px;color:#222;font-weight:600">Total</div>`, rg);
+$(`<div style="right:20px;top:108px;font-size:22px;color:#222;font-weight:700">${fmt(+MONTANT)} ${APP.devise}</div>`, rg);
+$(`<div class="btn" style="left:27px;top:958px;width:426px;height:68px;line-height:68px;background:var(--main);border-radius:34px">ENVOYER À NOUVEAU</div>`, L.recu);
+
+/* --- surcouches communes --- */
+const dim = $(`<div id="dim"></div>`, scr);
+const sheet = $(`<div id="sheet"></div>`, scr);
+$(ic('x', 437, 40, 26, '#333'), sheet);
+$(`<div style="left:30px;top:76px;font-size:21px;font-weight:600;color:#222">Confirme avec ton code</div>`, sheet);
+$(`<div style="left:30px;top:122px;width:420px;font-size:18.5px;color:#333;line-height:1.55">Envoi de <b>${fmt(+MONTANT)} ${APP.devise}</b><br>à ${DEST.nom}.</div>`, sheet);
+const pinF = $(`<div class="field" style="left:30px;top:240px;width:420px;height:100px;border-color:var(--main);border-width:2.4px"></div>`, sheet);
+$(`<div style="left:20px;top:-12px;padding:0 6px;background:#fff;font-size:14px;color:var(--main);font-weight:500">Code secret *</div>`, pinF);
+const pinDots = [0, 1, 2, 3].map(i => $(`<div style="left:${30 + i * 30}px;top:40px;width:15px;height:15px;border-radius:50%;background:#222"></div>`, pinF));
+const shBtn = $(`<div class="btn" style="left:30px;top:378px;width:420px;height:70px;line-height:70px;border-radius:35px;background:var(--main)">CONFIRMER</div>`, sheet);
+const spin = $(`<svg id="spin" viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="none" stroke="var(--acc)" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="58 100"/></svg>`, scr);
+const toastOk = $(`<div id="toastOk"></div>`, scr);
+$(ic('circle-check', 40, 39, 30, '#1F3B2A'), toastOk);
+$(`<div style="left:72px;top:28px;font-size:15px;color:#1F3B2A;font-weight:500">Argent envoyé à ${DEST.nom}</div>`, toastOk);
+const touch = $(`<div class="touch"></div>`, scr), touchR = $(`<div class="touchR"></div>`, scr);
+
+/* ============ titres, émojis, accroche, fin ============ */
+// [élément, entrée, sortie] : un titre court par idée, calé sur la voix off
+const CAPS = [[K.kinetic('Ton *solde.*'), 3.5, 5.6], [K.kinetic('*Envoie* en 3 gestes.'), 6.5, 8.8], [K.kinetic('C\'est *parti !*'), 11.1, 13.4]];
+CAPS.forEach(([e]) => { e.style.zIndex = 100; });   // les titres passent toujours devant le téléphone
+const capVis = t => Math.max(0, ...CAPS.map(([e, a, b]) => eInOut(seg(t, a - 0.45, a - 0.05)) * (1 - eInOut(seg(t, b + 0.25, b + 0.65)))));
+const emoParty = [K.lottie('party-popper', 230), K.lottie('party-popper', 230)];
+const conf = K.confetti(70, 11, ['#FFC531', '#0E5C4A', '#FFFFFF', '#2EBD59']);
+emoParty.forEach(e => { e.style.zIndex = 90; }); conf.forEach(p => { p.e.style.zIndex = 95; });
+
+const hook = K.el(`<div id="hook"></div>`);
+const hk1 = K.kinetic('Ton argent.'), hk2 = K.kinetic('Dans ta *main.*');
+hook.appendChild(hk1); hook.appendChild(hk2);
+const hkMoney = K.lottie('money-with-wings', 300, hook);
+const hkIcon = $(`<div class="appicon">${APP.initiale}</div>`, hook);
+const hkRip = K.ripple(); hook.appendChild(hkRip);
+
+const end = K.el(`<div id="end"></div>`);
+const enLogo = $(`<div class="appicon" style="background:var(--acc);color:var(--main)">${APP.initiale}</div>`, end);
+const en1 = K.kinetic('Fais plus'), en2 = K.kinetic(`avec *${APP.nom}.*`);
+end.appendChild(en1); end.appendChild(en2);
+const enPill = $(`<div class="pill">${APP.cta}</div>`, end);
+const enStores = $(`<div class="stores"><span><i>${IC['logo-googleplay']}</i>Google Play</span><span><i>${IC['logo-appstore']}</i>App Store</span></div>`, end);
+const enNote = $(`<div class="note">Concept publicitaire non officiel</div>`, end);
+const enSpark = K.lottie('sparkles', 170, end);
+const enRip = K.ripple(); end.appendChild(enRip);
+
+/* ============ toucher : [temps, x, y] dans l'écran ============ */
+const TAPS = [[T.tileSend, 67, 642], [T.tapNum, 240, 266], [T.tapMontant, 240, 409], [T.tapOk, 413, 1001], [T.tapSuivant, 240, 588], [T.conf - 0.05, 240, 937]];
+TAPS.forEach(([t]) => cue(t, 'tap'));
+function touchAt(t) {
+  let best = null;
+  for (const tp of TAPS) if (t >= tp[0] - 0.22 && t <= tp[0] + 0.45) best = tp;
+  if (!best) { touch.style.opacity = 0; touchR.style.opacity = 0; return; }
+  const [t0, x, y] = best, d = t - t0;
+  const pin = clamp((d + 0.22) / 0.15), pout = clamp((d - 0.12) / 0.25);
+  touch.style.transform = `translate(${x}px,${y}px) scale(${d < 0 ? lerp(1.25, 1, eOut(pin)) : lerp(0.82, 1, eOut(clamp(d / 0.12)))})`;
+  touch.style.opacity = pin * (1 - pout);
+  const rp = clamp(d / 0.45);
+  touchR.style.transform = `translate(${x}px,${y}px) scale(${lerp(1, 2.6, eOut(rp))})`;
+  touchR.style.opacity = d > 0 ? (1 - rp) * 0.9 : 0;
+}
+
+/* ============ écrans : [début, fin, entrée, sortie] ============ */
+// R = glisse depuis/vers la droite (ouvrir / revenir), L = recouvert à gauche, F = fondu, N = rien
+const SEGS = {
+  skel: [[2.2, T.homeIn + 0.2, 'N', 'F']],
+  home: [[T.homeIn, T.formIn, 'F', 'L']],
+  form: [[T.formIn, T.recu, 'R', 'F']],
+  recu: [[T.recu, 99, 'F', 'N']],
+};
+const D = 0.36;
+function screens(t) {
+  for (const [name, segs] of Object.entries(SEGS)) {
+    const e = L[name];
+    let st = null;
+    for (const [a, b, inn, out] of segs) {
+      if (t < a || t >= (out === 'N' ? b : b + D)) continue;
+      let x = 0, o = 1, dm = 0, z = 5;
+      const pi = eOutQ(seg(t, a, a + D)), po = eOutQ(seg(t, b, b + D));
+      if (inn === 'R') { x = 480 * (1 - pi); z = 8; }
+      if (inn === 'L') { x = -140 * (1 - pi); dm = 0.25 * (1 - pi); z = 2; }
+      if (inn === 'F') o = pi;
+      if (t >= b) {
+        if (out === 'L') { x = -140 * po; dm = 0.25 * po; }
+        if (out === 'R') { x = 480 * po; z = 9; }
+        if (out === 'F') o = 1 - po;
+      }
+      st = { x, o, dm, z };
+    }
+    if (!st) { e.style.display = 'none'; continue; }
+    e.style.display = 'block';
+    e.style.transform = `translateX(${st.x.toFixed(2)}px)`;
+    e.style.opacity = st.o; e.style.zIndex = st.z;
+    e.style.filter = st.dm > 0.01 ? `brightness(${1 - st.dm})` : 'none';
+  }
+}
+
+/* ============ interactions dans les écrans ============ */
+const numTimes = [...DEST.num].map((c, i) => T.numStart + i * 0.085);
+const monTimes = [...MONTANT].map((c, i) => T.montantStart + i * 0.1);
+const pinTimes = [0, 1, 2, 3].map(i => T.pin + i * 0.11);
+[...numTimes, ...monTimes, ...pinTimes].forEach(t => cue(t, 'key'));
+const nTyped = (times, t) => times.filter(x => t >= x).length;
+const fmtNum = s => s.replace(/^(\d{2})(\d{0,3})(\d{0,2})(\d{0,2}).*/, (m, a, b, c, d) => [a, b, c, d].filter(Boolean).join(' '));
+
+function content(t) {
+  skels.forEach((s, i) => { s.firstChild.style.transform = `translateX(${((t * 1.4 + i * 0.08) % 1.4) / 1.4 * 700 - 260}px)`; });
+  // œil : le solde se dévoile en comptant
+  const rev = t >= T.eye + 0.05;
+  hEye.style.opacity = rev ? 1 : 0; hEyeOff.style.opacity = rev ? 0 : 1;
+  hAmt.textContent = rev ? fmt(Math.round(ME.solde * eOut(seg(t, T.eye + 0.05, T.eye + 0.75)) / 50) * 50) + ' ' + APP.devise : '****** ' + APP.devise;
+  // clavier qui monte, champs qui se remplissent, touches qui s'allument
+  const kbUp = eOutQ(seg(t, T.tapNum + 0.05, T.tapNum + 0.35)) * (1 - eOutQ(seg(t, T.tapOk + 0.05, T.tapOk + 0.3)));
+  kb.style.transform = `translateY(${(1 - kbUp) * 380}px)`;
+  const nN = nTyped(numTimes, t), nM = nTyped(monTimes, t);
+  const setField = (f, focus, val) => {
+    const up = focus || val.length > 0;
+    f.style.borderColor = focus ? 'var(--main)' : '#222'; f.style.borderWidth = focus ? '2.4px' : '1.6px';
+    f._lab.style.transform = up ? 'translate(-4px,-49px) scale(.72)' : 'none'; f._lab.style.transformOrigin = '0 0';
+    f._lab.style.color = focus ? 'var(--main)' : '#222';
+    const caret = focus && Math.floor(t * 2.4) % 2 === 0 ? '<span style="display:inline-block;width:2px;height:24px;background:var(--main);vertical-align:-4px;margin-left:2px"></span>' : '';
+    f._val.innerHTML = val + caret;
+  };
+  setField(fNum, t >= T.tapNum && t < T.tapMontant, fmtNum(DEST.num.slice(0, nN)));
+  setField(fMon, t >= T.tapMontant && t < T.tapOk, nM ? fmt(+MONTANT.slice(0, nM)) : '');
+  Object.values(KEYS).forEach(k => { k.style.background = ''; });
+  [...numTimes.map((x, i) => [x, DEST.num[i]]), ...monTimes.map((x, i) => [x, MONTANT[i]]), [T.tapOk, '✓']]
+    .forEach(([x, c]) => { if (t >= x - 0.02 && t < x + 0.1 && KEYS[c]) KEYS[c].style.background = '#5B6670'; });
+  fBtn.style.background = nM === MONTANT.length ? 'var(--main)' : '#AEAEAE';   // bouton gris -> actif
+  fBtn.style.transform = `scale(${1 - 0.04 * Math.sin(Math.PI * seg(t, T.tapSuivant - 0.05, T.tapSuivant + 0.2))})`;
+  // fenêtre de code secret
+  const shOn = t >= T.sheet && t < T.recu + 0.3;
+  sheet.style.display = dim.style.display = shOn ? 'block' : 'none';
+  spin.style.display = 'none';
+  if (shOn) {
+    const pi = eOutQ(seg(t, T.sheet, T.sheet + 0.35)), po = eIn(seg(t, T.recu, T.recu + 0.3));
+    sheet.style.transform = `translateY(${(1 - pi) * 560 + po * 560}px)`;
+    dim.style.opacity = 0.62 * pi * (1 - po);
+    const n = nTyped(pinTimes, t);
+    pinDots.forEach((d, i) => { d.style.opacity = i < n ? 1 : 0; d.style.transform = `scale(${i < n ? lerp(0.4, 1, spring(t - pinTimes[i], 22, 0.6)) : 0})`; });
+    shBtn.style.transform = `scale(${1 - 0.04 * Math.sin(Math.PI * seg(t, T.conf - 0.05, T.conf + 0.2))})`;
+    if (t >= T.conf + 0.05 && t < T.recu) { spin.style.display = 'block'; spin.style.transform = `translate(223px,474px) rotate(${(t - T.conf) * 720}deg)`; }
+  }
+  // message de succès
+  const tOn = t >= T.okToast && t < T.out;
+  toastOk.style.display = tOn ? 'block' : 'none';
+  if (tOn) { const p = spring(t - T.okToast, 14, 0.75); toastOk.style.transform = `translateY(${(1 - p) * 140}px)`; toastOk.style.opacity = clamp(p * 2); }
+}
+cue(T.eye + 0.05, 'toggle'); cue(T.formIn, 'whoosh-court'); cue(T.recu, 'notif'); cue(T.okToast, 'confetti');
+
+/* ============ caméra : [temps, durée, { point visé de l'écran fx/fy, zoom z, position tx/ty, bascule rx/ry }] ============ */
+const BASE = { fx: 240, fy: 533, z: 1.32, tx: 540, ty: 1010, rx: 0, ry: 0 };
+const CAM = [
+  [T.homeIn + 0.6, 0.9, { fx: 240, fy: 300, z: 1.95, ty: 900, rx: 4, ry: -6 }],   // gros plan sur le solde
+  [T.eye + 0.8, 0.6, { fx: 200, fy: 640, z: 1.6, ty: 1000, rx: 2, ry: 4 }],        // vers le raccourci Envoyer
+  [T.formIn - 0.05, 0.5, { fx: 240, fy: 420, z: 1.62, ty: 960, rx: 0, ry: -3 }],   // formulaire
+  [T.tapOk - 0.1, 0.45, { fx: 240, fy: 760, z: 1.45, ty: 980, rx: 0, ry: 2 }],     // bouton puis code secret
+  [T.recu + 0.05, 0.55, { fx: 240, fy: 600, z: 1.7, ty: 1000, rx: 3, ry: -5 }],    // reçu
+];
+function camAt(t) {
+  const s = { ...BASE };
+  for (const [k, d, v] of CAM) { if (t < k) break; const p = eInOut(seg(t, k, k + d)); for (const key in v) s[key] = lerp(s[key], v[key], p); }
+  return s;
+}
+const camZ = t => camAt(t).z * 400 + camAt(t).fy;
+
+/* ============ rendu : même t = même image ============ */
+function render(t) {
+  place(document.getElementById('b1'), { x: 860 + Math.sin(t * 0.4) * 60, y: 380 + Math.cos(t * 0.33) * 50 });
+  place(document.getElementById('b2'), { x: 180 + Math.cos(t * 0.3) * 60, y: 1560 + Math.sin(t * 0.37) * 60 });
+  screens(t); content(t); touchAt(t);
+
+  // téléphone : l'origine de la transformation est le point visé, donc le zoom vise juste
+  const c = camAt(t);
+  const rise = spring(t - T.phoneIn, 9, 0.75), outP = eInOut(seg(t, T.out, T.out + 0.6)), fl = Math.sin(t * 0.8) * 1.5;
+  const tyMin = 285 + (14 + c.fy) * c.z;                       // pendant un titre, le haut du téléphone reste dessous
+  const ty = c.ty + Math.max(0, tyMin - c.ty) * capVis(t) + (1 - rise) * 1300 - outP * 300;
+  const z = c.z * lerp(1, 0.55, outP);
+  const ry = c.ry + fl + lerp(-18, 0, clamp(rise)) + outP * -32, rx = c.rx + Math.cos(t * 0.7) + outP * 12;
+  phone.style.transformOrigin = `${14 + c.fx}px ${14 + c.fy}px`;
+  phone.style.transform = `translate(${c.tx - 14 - c.fx}px,${ty - 14 - c.fy}px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${z})`;
+  phone.style.display = t >= T.phoneIn - 0.05 && t < T.out + 0.6 ? 'block' : 'none';
+  const vb = K.speedBlur(camZ, t, 0.004, 10);
+  phone.style.filter = vb > 0.4 ? `blur(${vb.toFixed(1)}px)` : 'none';
+  phone.style.opacity = 1 - seg(t, T.out + 0.35, T.out + 0.6);
+
+  CAPS.forEach(([e, a, b]) => { const on = t >= a - 0.1 && t < b + 0.6; show(e, on); if (on) K.kineticAt(e, t, a, b, 190, 0.07); });
+
+  // fête au succès (confettis éteints avant le plan suivant)
+  const em = (e, a, b, x, y) => { const on = t >= a && t < b; show(e, on); if (!on) return; const p = spring(t - a, 12, 0.5); place(e, { x, y: y + (1 - clamp(p)) * 40, s: lerp(0.3, 1, p), o: clamp(p * 2) * (1 - seg(t, b - 0.25, b)) }); K.lottieAt(e, t, a); };
+  em(emoParty[0], T.okToast, T.out, 170, 1460); em(emoParty[1], T.okToast + 0.05, T.out, 910, 1460);
+  if (emoParty[1]._anim) emoParty[1].style.transform += ' scaleX(-1)';
+  K.confettiAt(conf, t, T.okToast, 540, 1500);
+  const cf = 1 - seg(t, T.out - 0.3, T.out + 0.1);
+  conf.forEach(p => { if (cf < 1) p.e.style.opacity = Math.min(+p.e.style.opacity || 0, cf); });
+
+  // accroche : titre, émoji, icône de l'app touchée qui devient le téléphone
+  const hOn = t < T.hookTap + 0.65;
+  show(hook, hOn);
+  if (hOn) {
+    const ho = 1 - eIn(seg(t, T.hookTap + 0.2, T.hookTap + 0.6));
+    place(hook, { x: 540, y: 960, o: ho });
+    K.kineticAt(hk1, t, 0.3, 99, 640, 0.09);
+    K.kineticAt(hk2, t, 1.1, 99, 790, 0.09);
+    const mp = spring(t - 0.8, 11, 0.55);
+    place(hkMoney, { x: 540, y: 1060 + (1 - clamp(mp)) * 60, s: lerp(0.3, 1, mp), o: clamp(mp * 2) });
+    K.lottieAt(hkMoney, t, 0.8);
+    const ip = spring(t - 1.3, 12, 0.45), grow = eIn(seg(t, T.hookTap + 0.05, T.hookTap + 0.55));
+    const press = 1 - 0.08 * Math.sin(Math.PI * seg(t, T.hookTap - 0.08, T.hookTap + 0.12));
+    place(hkIcon, { x: 540, y: 1420 - grow * 380, s: lerp(0.2, 1, ip) * press * (1 + grow * 3.5), o: clamp(ip * 2) * (1 - grow) });
+    K.rippleAt(hkRip, t, T.hookTap, 540, 1420);
+  }
+
+  // carton de fin : ouverture en cercle, logo, phrase, bouton d'action, magasins, mention
+  const eOn = t >= T.endIn;
+  show(end, eOn);
+  if (eOn) {
+    const e0 = T.endIn;
+    end.style.clipPath = `circle(${eInOut(seg(t, e0, e0 + 0.55)) * 1200}px at 540px 1000px)`;
+    place(end, { x: 540, y: 960 });
+    const lp = spring(t - (e0 + 0.35), 11, 0.5);
+    place(enLogo, { x: 540, y: 560 - (1 - clamp(lp)) * 220, s: lerp(0.4, 1, lp), o: clamp(lp * 2) });
+    K.kineticAt(en1, t, e0 + 0.7, 99, 980, 0.08);
+    K.kineticAt(en2, t, e0 + 0.95, 99, 1110, 0.08);
+    const pp = spring(t - (e0 + 1.4), 12, 0.6), press = 1 - 0.05 * Math.sin(Math.PI * seg(t, e0 + 2.1, e0 + 2.35));
+    place(enPill, { x: 540, y: 1330 + (1 - clamp(pp)) * 80, s: lerp(0.6, 1, pp) * press, o: clamp(pp * 2) });
+    const sp = spring(t - (e0 + 1.65), 12, 0.8);
+    place(enStores, { x: 540, y: 1470 + (1 - sp) * 30, o: clamp(sp * 1.5) });
+    place(enNote, { x: 540, y: 1830, o: seg(t, e0 + 1.1, e0 + 1.7) });
+    K.rippleAt(enRip, t, e0 + 2.15, 760, 1330);
+    const kp = spring(t - (e0 + 2.2), 11, 0.5);
+    place(enSpark, { x: 900, y: 1210, s: lerp(0.2, 1, kp), o: clamp(kp * 2) });
+    K.lottieAt(enSpark, t, e0 + 2.2);
+  }
+}
+cue(0.3, 'whoosh-court'); cue(1.1, 'whoosh-court'); cue(0.8, 'pop'); cue(1.35, 'pop'); cue(T.hookTap, 'tap'); cue(T.hookTap + 0.15, 'whoosh');
+cue(T.out, 'whoosh'); cue(T.endIn + 0.35, 'pop'); cue(T.endIn + 1.4, 'pop'); cue(T.endIn + 2.15, 'tap');
+
+CUES.sort((a, b) => a[0] - b[0]);
+/* ============ son : voix off (fichiers de scripts/couper-voix.py) + musique ============ */
+window.AUDIO = {
+  voix: [],   // ex. [[0.3, 'voix/ligne-1.wav'], [3.5, 'voix/ligne-2.wav'], ...] : chaque réplique démarre avec son titre
+  batterie: [[T.hookTap + 0.3, T.out - 0.1], [T.endIn + 0.35, DUR - 0.6]],
+  bpm: 112, afro: true, volume_musique: 0.3, ducking: 0.7, volume_voix: 1.15, fondu_fin: 0.4,
+};
+window.DUR = DUR; window.CUES = CUES; window.render = render;
+document.fonts.ready.then(() => { K.fitAll(1000); render(0); window.READY = true; });
+</script>
+</body>
+</html>

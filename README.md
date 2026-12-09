@@ -1,8 +1,8 @@
 # Animation Skills (+ boîte à outils)
 
-Une collection organisée de **184 skills** pour agents de code (Claude Code, Codex, Cursor…). Le cœur : les meilleurs skills d'animation et de motion design de GitHub. Autour : les skills officiels d'Anthropic, des outils pour voir les vidéos et lire le web, Caveman et OmniRoute.
+Une collection organisée de **185 skills** pour agents de code (Claude Code, Codex, Cursor…). Le cœur : les meilleurs skills d'animation et de motion design de GitHub. Autour : les skills officiels d'Anthropic, des outils pour voir les vidéos et lire le web, Caveman et OmniRoute.
 
-Chaque skill est copié tel quel depuis son dépôt d'origine, sous sa licence (MIT ou Apache-2.0). Tout le mérite revient aux auteurs : voir la colonne *Source* et le dossier [`licenses/`](licenses/). Les skills sans licence libre ne sont pas copiés, seulement liés en bas de page.
+Chaque skill est copié tel quel depuis son dépôt d'origine, sous sa licence (MIT ou Apache-2.0). Tout le mérite revient aux auteurs : voir la colonne *Source* et le dossier [`licenses/`](licenses/). Les skills sans licence libre ne sont pas copiés, seulement liés en bas de page. Exception : `pub-app-mobile` a été écrit ici, à partir d'une vraie production.
 
 ## Installation
 
@@ -30,7 +30,7 @@ Certains skills demandent un outil installé à part : `ffmpeg` et `yt-dlp` pour
 - [`animation/motion-design`](#animationmotion-design) (9) : Direction artistique, couleur, cadrage, montage au rythme, logos, After Effects
 - [`animation/web-ui`](#animationweb-ui) (40) : Animations d'interfaces web et produit : micro-interactions, GSAP, scroll, transitions
 - [`animation/3d-webgl`](#animation3d-webgl) (3) : 3D temps réel : Three.js, shaders GLSL, particules
-- [`animation/video-motion-graphics`](#animationvideo-motion-graphics) (36) : Vidéos et motion graphics générés par code (HyperFrames, Remotion, HTML → MP4)
+- [`animation/video-motion-graphics`](#animationvideo-motion-graphics) (37) : Vidéos et motion graphics générés par code (HyperFrames, Remotion, HTML → MP4)
 - [`animation/art-illustration`](#animationart-illustration) (1) : Illustration et art animé en code
 - [`animation/math-education`](#animationmath-education) (3) : Animations mathématiques et pédagogiques (Manim)
 - [`design`](#design) (7) : Design visuel et artefacts (skills officiels Anthropic)
@@ -127,6 +127,7 @@ Vidéos et motion graphics générés par code (HyperFrames, Remotion, HTML → 
 
 | Skill | Description | Source | ★ | Licence |
 |---|---|---|---|---|
+| [`pub-app-mobile`](skills/animation/video-motion-graphics/pub-app-mobile) | Pub verticale d'agence pour une app mobile : vrais écrans et vraies interactions reproduits avec des données fictives, téléphone 3D, voix off… | Créé dans ce dépôt | – | MIT (code) |
 | [`figma`](skills/animation/video-motion-graphics/figma) | Bring Figma into a HyperFrames video - rendered assets, brand tokens, components, storyboard frames as reconstructed motion (fram… | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/840af88) | 94 056 | Apache-2.0 |
 | [`hyperframes`](skills/animation/video-motion-graphics/hyperframes) | Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explaine… | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/840af88) | 94 056 | Apache-2.0 |
 | [`hyperframes-cli`](skills/animation/video-motion-graphics/hyperframes-cli) | HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from … | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/840af88) | 94 056 | Apache-2.0 |
