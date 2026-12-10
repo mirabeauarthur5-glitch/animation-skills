@@ -62,6 +62,7 @@ have nice   || PKGS="$PKGS coreutils"
 have termux-battery-status || PKGS="$PKGS termux-api"
 if [ -n "$PKGS" ]; then
   echo "  Paquets à installer :$PKGS"
+  echo "  (quelques minutes ; suivi détaillé dans une autre session : tail -f $LOG)"
   pkg update -y >>"$LOG" 2>&1 || warn "pkg update a signalé une erreur (voir $LOG)"
   # shellcheck disable=SC2086
   pkg install -y $PKGS >>"$LOG" 2>&1 && ok "installés :$PKGS" || ko "échec d'installation (voir $LOG)"
@@ -77,6 +78,7 @@ if [ "$NODE_OK" = "true" ]; then ok "Node $NODE_V compatible HyperFrames"; else 
 if [ "$WITH_CHROMIUM" = "1" ]; then
   if have chromium-browser || have chromium; then ok "Chromium déjà présent"
   else
+    echo "  Installation de Chromium (gros paquet : plusieurs minutes, suivi : tail -f $LOG)…"
     pkg install -y x11-repo >>"$LOG" 2>&1 && pkg install -y chromium >>"$LOG" 2>&1 && ok "Chromium installé" || ko "Chromium non installé (voir $LOG)"
   fi
 fi
@@ -96,6 +98,7 @@ else
 fi
 cd "$TITAN_DIR" || exit 1
 
+echo "  Installation des dépendances npm (HyperFrames)…"
 if npm install --no-audit --no-fund >>"$LOG" 2>&1; then
   ok "dépendances npm installées (HyperFrames inclus)"
 else
