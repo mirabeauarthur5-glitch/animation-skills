@@ -86,8 +86,11 @@ export function titleProject(dir, { text, subtitle = '', style = 'cinematique', 
   for (const [role, fam] of [['titre', family || st.family], ['sous', st.sub]]) {
     const file = findFont(fam);
     if (!file) continue;
-    fs.copyFileSync(file, path.join(fontsDir, path.basename(file)));
-    faces.push(`@font-face{font-family:'T-${role}';src:url('fonts/${encodeURI(path.basename(file))}');font-weight:100 900;font-display:block}`);
+    // Nom sans crochets ni virgules (« Inter[opsz,wght].ttf ») : le compilateur HyperFrames
+    // cherche le nom encodé tel quel et n'embarquerait pas la police.
+    const safe = path.basename(file).replace(/[^\w.-]+/g, '-');
+    fs.copyFileSync(file, path.join(fontsDir, safe));
+    faces.push(`@font-face{font-family:'T-${role}';src:url('fonts/${safe}');font-weight:100 900;font-display:block}`);
   }
   const fg = colors.fg || st.fg; const bg = colors.bg || st.bg; const accent = colors.accent || st.accent;
   // Taille : la plus grande qui tient dans 84 % de la largeur (chasse moyenne de la police

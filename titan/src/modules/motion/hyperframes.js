@@ -123,7 +123,7 @@ export function localizeHtml(htmlFile, projectDir) {
     const file = findFont(fam);
     if (!file) continue;
     const fontsDir = ensureDir(path.join(projectDir, 'fonts'));
-    const dest = path.join(fontsDir, path.basename(file));
+    const dest = path.join(fontsDir, path.basename(file).replace(/[^\w.-]+/g, '-'));
     fs.copyFileSync(file, dest);
     faces.push(`@font-face{font-family:'${fam}';src:url('${rel(htmlFile, dest)}');font-weight:100 900;font-display:block}`);
   }
