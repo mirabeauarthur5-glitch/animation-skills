@@ -18,6 +18,7 @@ function parseArgs(argv) {
 const HELP = `TITAN — studio créatif (FFmpeg + HyperFrames)
 
   titan doctor                       Audit de l'appareil et des outils
+  titan diagnostic                   Mesure rendus FFmpeg + HyperFrames, rapport ~/titan-diagnostic.txt
   titan assets fetch [groupe…]       Télécharge les ressources (fonts icons emojis textures hdri motion design)
   titan assets generate              Génère LUTs, sons, grain, light leaks, fonds… (CC0)
   titan assets list [type]           Inventaire de la bibliothèque

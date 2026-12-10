@@ -45,7 +45,7 @@ export function run(bin, args, opts = {}) {
         if (stderr.length > 2_000_000) stderr = stderr.slice(-1_000_000);
         if (!onLine) return;
         buf += s;
-        const lines = buf.split(/\r?\n/);
+        const lines = buf.split(/\r\n|\r|\n/);
         buf = lines.pop();
         for (const l of lines) onLine(l, stream);
       };

@@ -194,14 +194,32 @@ export async function render(projectDir, o) {
   if (!st.bin) throw new Error('HyperFrames n\'est pas installé (npm install dans le dossier titan).');
   if (!st.chrome) throw new Error('Aucun Chrome/Chromium trouvé. Termux : pkg install x11-repo && pkg install chromium ; ou TITAN_CHROME=/chemin/chrome.');
   const hw = detect();
-  const args = ['render', '-o', path.resolve(o.output), '-q', o.quality || 'looks', '-w', String(hw.profile.name === 'telephone' ? 1 : Math.min(2, hw.profile.threads)), '--quiet'];
+  // Pas de --quiet : l'avancement sert à l'affichage et au journal (.cache/motion/dernier-rendu.log).
+  const args = ['render', '-o', path.resolve(o.output), '-q', o.quality || 'looks', '-w', String(hw.profile.name === 'telephone' ? 1 : Math.min(2, hw.profile.threads))];
   if (androidSafe()) args.push('--no-browser-gpu');
   if (o.composition) args.push('-c', o.composition);
   if (o.fps) args.push('-f', String(o.fps));
   if (o.variables) args.push('--variables', JSON.stringify(o.variables));
   ensureDir(path.dirname(path.resolve(o.output)));
   const [cmd, cmdArgs] = hyperframesCmd(st.bin, args);
-  await run(cmd, cmdArgs, { cwd: projectDir, lowPriority: true, timeoutMs: 60 * 60_000, onLine: o.onLine, env: hyperframesEnv() });
+  const logFile = path.join(ensureDir(path.join(ROOT, '.cache', 'motion')), 'dernier-rendu.log');
+  fs.writeFileSync(logFile, `# ${new Date().toISOString()}\n# ${projectDir}\n# ${cmd} ${cmdArgs.join(' ')}\n`);
+  const onLine = (line, stream) => {
+    const clean = line.replace(/\x1b\[[0-9;]*[A-Za-z]/g, '').trim();
+    if (!clean) return;
+    fs.appendFileSync(logFile, `${clean}\n`);
+    const m = clean.match(/(\d{1,3})%\s+(.+)$/);
+    if (m && o.onProgress) o.onProgress(Number(m[1]) / 100, m[2]);
+    if (o.onLine) o.onLine(clean, stream);
+  };
+  // Délai maximal : sur téléphone, un rendu bloqué s'arrête au lieu de tourner des dizaines de minutes.
+  const timeoutMs = o.timeoutMs ?? (hw.profile.name === 'telephone' ? 15 * 60_000 : 60 * 60_000);
+  try {
+    await run(cmd, cmdArgs, { cwd: projectDir, lowPriority: true, timeoutMs, onLine, env: hyperframesEnv() });
+  } catch (err) {
+    err.message += `\nJournal complet : ${logFile}`;
+    throw err;
+  }
   return path.resolve(o.output);
 }
 
