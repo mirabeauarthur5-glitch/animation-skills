@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { run, which } from '../../core/exec.js';
 import { ROOT, asset, ensureDir } from '../../core/paths.js';
 import { FFMPEG, FFPROBE } from '../../core/ffmpeg.js';
-import { detect } from '../../core/hardware.js';
+import { detect, isTermux } from '../../core/hardware.js';
 import { findFont, familyIndex } from '../assets/library.js';
 
 const REGISTRY = () => asset('templates', 'hyperframes');
@@ -58,7 +58,21 @@ export function hyperframesEnv() {
   if (chrome) env.HYPERFRAMES_BROWSER_PATH = chrome;
   const ff = which(FFMPEG); if (ff) env.HYPERFRAMES_FFMPEG_PATH = ff;
   const fp = which(FFPROBE); if (fp) env.HYPERFRAMES_FFPROBE_PATH = fp;
+  if (androidSafe()) {
+    // Sur un vrai téléphone Android, la capture « BeginFrame » et le GPU de Chromium
+    // bloquent le rendu à 25 % : capture d'écran, rendu logiciel, mémoire réduite
+    // (vérifié sur realme 11 5G : 60 images en 16 s). Une valeur déjà définie est gardée.
+    env.PRODUCER_FORCE_SCREENSHOT ??= 'true';
+    env.PRODUCER_DISABLE_GPU ??= 'true';
+    env.PRODUCER_LOW_MEMORY_MODE ??= 'true';
+  }
   return env;
+}
+
+/** Réglages prudents pour Chromium : sous Termux, ou forcés par TITAN_HF_SAFE=1. */
+function androidSafe() {
+  if (process.env.TITAN_HF_SAFE === '0') return false;
+  return process.env.TITAN_HF_SAFE === '1' || isTermux();
 }
 
 export function status() {
@@ -181,6 +195,7 @@ export async function render(projectDir, o) {
   if (!st.chrome) throw new Error('Aucun Chrome/Chromium trouvé. Termux : pkg install x11-repo && pkg install chromium ; ou TITAN_CHROME=/chemin/chrome.');
   const hw = detect();
   const args = ['render', '-o', path.resolve(o.output), '-q', o.quality || 'looks', '-w', String(hw.profile.name === 'telephone' ? 1 : Math.min(2, hw.profile.threads)), '--quiet'];
+  if (androidSafe()) args.push('--no-browser-gpu');
   if (o.composition) args.push('-c', o.composition);
   if (o.fps) args.push('-f', String(o.fps));
   if (o.variables) args.push('--variables', JSON.stringify(o.variables));

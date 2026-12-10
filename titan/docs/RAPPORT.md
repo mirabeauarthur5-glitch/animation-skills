@@ -138,3 +138,18 @@ Ce premier passage a révélé 5 défauts, tous corrigés puis revérifiés dans
 | `--hw` en échec | encodeur matériel compilé mais inutilisable hors Android réel | repli automatique en logiciel |
 
 Ce conteneur n'est pas le téléphone : processeur x86_64, pas d'Android en dessous, pas de MediaCodec réel ni de limite thermique. Les durées seront différentes sur le realme 11 5G (Dimensity 6100+, arm64).
+
+## Résultat sur le vrai téléphone (realme 11 5G, RMX3780, Android 15, aarch64)
+
+| Élément | Résultat |
+|---|---|
+| Installation `termux.sh --chromium` | réussie ; Node 24.23.0, FFmpeg 9.1, Chromium, 16/16 filtres, `h264_mediacodec` présent |
+| Mémoire | 7,6 Go, ~2 Go libres pendant l'installation |
+| Tests | 17/18 au premier passage : tout sauf HyperFrames |
+| Video Editor + Export (test d'intégration) | 15,2 s |
+| HyperFrames | bloqué à 25 % (« Starting frame capture ») avec les réglages par défaut |
+
+Diagnostic : Chromium démarre, mais la capture « BeginFrame » et l'accélération GPU ne répondent pas sur Android.
+Avec `PRODUCER_FORCE_SCREENSHOT`, `PRODUCER_DISABLE_GPU`, `PRODUCER_LOW_MEMORY_MODE` et `--no-browser-gpu`, un titre 540×960 de 2 s
+(60 images) est rendu en **16,1 s** (≈ 124 ms par image). TITAN applique désormais ces réglages automatiquement sous Termux
+(`TITAN_HF_SAFE=0` pour les désactiver, `=1` pour les forcer ailleurs).
