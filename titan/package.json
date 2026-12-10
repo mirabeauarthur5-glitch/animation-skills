@@ -1,0 +1,25 @@
+{
+  "name": "titan-studio",
+  "version": "0.1.0",
+  "description": "TITAN — studio créatif en ligne de commande (vidéo, motion, VFX, couleur, photo, audio) pensé pour Android/Termux, moteur FFmpeg.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "titan": "bin/titan.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "doctor": "node bin/titan.js doctor",
+    "assets:fetch": "node bin/titan.js assets fetch",
+    "assets:generate": "node bin/titan.js assets generate",
+    "assets": "node bin/titan.js assets fetch && node bin/titan.js assets generate",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "test:unit": "node --test test/unit.*.test.js"
+  },
+  "optionalDependencies": {
+    "gsap": "^3.15.0",
+    "hyperframes": "^0.10.30"
+  }
+}

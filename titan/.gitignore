@@ -1,0 +1,12 @@
+node_modules/
+.cache/
+output/
+*.part
+# Ressources téléchargées ou générées sur l'appareil (titan assets fetch / generate).
+# On versionne seulement le registre des licences et le verrou des empreintes.
+assets/**
+!assets/*/
+!assets/lock.json
+!assets/REGISTRY.md
+!assets/REGISTRY.json
+!assets/*/.gitkeep
