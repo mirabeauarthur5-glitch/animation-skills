@@ -37,15 +37,28 @@ export async function renderProject(project, opts = {}) {
   const c = await compile(project, { baseDir: opts.baseDir, workdir, draft: opts.draft, preset: presetName, proxies });
   const output = path.resolve(opts.output || path.join(ensureDir(OUTPUT), `${(project.name || 'titan').replace(/[^\w-]+/g, '_')}${opts.draft ? '-apercu' : ''}.mp4`));
   ensureDir(path.dirname(output));
-  const { args: enc, encoder } = encodeArgs({ preset, fps: c.fps, draft: opts.draft, hw, preferHardware: opts.preferHardware });
-  const args = [];
-  for (const i of c.inputs) args.push(...i.map((a) => (a === '-i' ? a : a)));
-  args.push('-filter_complex_threads', String(hw.profile.filterThreads), '-filter_complex', c.filter, '-map', `[${c.vOut}]`);
-  if (c.aOut) args.push('-map', `[${c.aOut}]`, '-c:a', 'aac', '-b:a', opts.draft ? '96k' : (preset.audioBitrate || '192k'), '-ar', '48000');
-  args.push(...enc, '-t', String(c.duration.toFixed(3)), output);
+  const buildArgs = (preferHardware) => {
+    const { args: enc, encoder } = encodeArgs({ preset, fps: c.fps, draft: opts.draft, hw, preferHardware });
+    const args = [];
+    for (const i of c.inputs) args.push(...i);
+    args.push('-filter_complex_threads', String(hw.profile.filterThreads), '-filter_complex', c.filter, '-map', `[${c.vOut}]`);
+    if (c.aOut) args.push('-map', `[${c.aOut}]`, '-c:a', 'aac', '-b:a', opts.draft ? '96k' : (preset.audioBitrate || '192k'), '-ar', '48000');
+    args.push(...enc, '-t', String(c.duration.toFixed(3)), output);
+    return { args, encoder };
+  };
+  let { args, encoder } = buildArgs(opts.preferHardware);
   // Les fichiers liés (LUT, polices, textes) sont référencés par nom court : on lance dans le dossier de travail.
   const t0 = Date.now();
-  await runIn(c.workdir, args, c.duration, opts.onProgress);
+  try {
+    await runIn(c.workdir, args, c.duration, opts.onProgress);
+  } catch (err) {
+    // L'encodeur matériel peut être compilé dans FFmpeg sans être utilisable sur l'appareil :
+    // on refait le rendu en logiciel plutôt que d'échouer.
+    if (encoder === 'libx264' || encoder === 'mpeg4') throw err;
+    c.warnings.push(`Encodeur ${encoder} refusé par l'appareil : rendu refait en logiciel.`);
+    ({ args, encoder } = buildArgs(false));
+    await runIn(c.workdir, args, c.duration, opts.onProgress);
+  }
   const seconds = (Date.now() - t0) / 1000;
   const qc = await qualityCheck(output, c);
   if (!process.env.TITAN_KEEP_WORK) fs.rmSync(c.workdir, { recursive: true, force: true });

@@ -20,7 +20,7 @@ export function capabilities() {
   const version = (q(['-version']).match(/ffmpeg version (\S+)/) || [])[1] || 'inconnue';
   const filters = new Set();
   for (const line of q(['-filters']).split('\n')) {
-    const m = line.match(/^\s*[TSC.]{3}\s+(\S+)\s+\S+->\S+/);
+    const m = line.match(/^\s*[TSC.]{2,3}\s+(\S+)\s+\S+->\S+/);
     if (m) filters.add(m[1]);
   }
   const parseCodecs = (txt) => {

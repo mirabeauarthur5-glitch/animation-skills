@@ -99,8 +99,8 @@ Tests : `npm test` → **18/18 réussis** (≈ 26 s), dont des rendus FFmpeg et 
 ## Limites matérielles et points à vérifier sur le realme 11 5G
 
 - Vitesse : l'estimation du Technical Director suppose ~25 Mpx/s sur téléphone ; à recalibrer avec un vrai rendu.
-- `h264_mediacodec` (encodage matériel) : présent seulement si la build FFmpeg de Termux l'inclut ; option `--hw`.
-- Chromium Termux (dépôt x11) + HyperFrames : fonctionne dans le conteneur Termux x86_64 (voir ci-dessous) ; en arm64, `esbuild` doit trouver `@esbuild/android-arm64` (publié par esbuild) — à confirmer sur le téléphone.
+- `h264_mediacodec` (encodage matériel) : compilé dans FFmpeg 9.1 de Termux, option `--hw`. S'il est refusé par l'appareil, TITAN refait le rendu en libx264 et le signale (testé).
+- Chromium Termux (dépôt x11) + HyperFrames : fonctionne dans le conteneur Termux x86_64 (voir ci-dessous) ; en arm64, `esbuild` doit trouver `@esbuild/android-arm64` (publié par esbuild) — à confirmer sur le téléphone. npm 12 bloque le script d'installation d'esbuild (`allowScripts`) : sans effet constaté sur le rendu.
 - Température et batterie : lisibles seulement avec le paquet `termux-api` **et** l'application Termux:API.
 - Mémoire : 1 worker Chrome (~256 Mo) et 1 rendu à la fois en profil téléphone.
 
@@ -111,3 +111,30 @@ Tests : `npm test` → **18/18 réussis** (≈ 26 s), dont des rendus FFmpeg et 
 3. Interface web locale (servie par Node, ouverte dans Chrome Android) avec aperçu temps réel.
 4. Effets sonores enregistrés (bibliothèque CC0 externe) si une source sans clé d'API est trouvée.
 5. Rendre hors ligne les blocs HyperFrames qui chargent three.js 0.147, d3 ou topojson depuis un CDN.
+
+## Résultat Termux (conteneur officiel `termux/termux-docker:x86_64`)
+
+Installation complète par `install/termux.sh --chromium` : **5 min**, sans intervention.
+
+| Étape | Résultat |
+|---|---|
+| Paquets | Node 26.14.0, npm 12.2.3, Git 2.56.1, Python 3.14.10, **FFmpeg 9.1**, Chromium 158.0.8127.107, termux-api |
+| npm | hyperframes 0.10.30 installé (75 paquets, 0 vulnérabilité) |
+| Ressources | 131/131 téléchargées et vérifiées, génération complète (≈ 40 s) |
+| Encodeurs | libx264, h264_mediacodec, aac, libvpx-vp9, prores_ks |
+| Tests | **18/18** (8 unitaires + 10 d'intégration, dont HyperFrames) |
+| Rendu Reel 1080×1920, 8,1 s | **22,9 s** en profil téléphone (2 threads), contrôle qualité OK |
+| Titre HyperFrames 540×960, 2 s | 9,6 s |
+| Bloc du registre (titlecard-calm) | 16 s |
+
+Ce premier passage a révélé 5 défauts, tous corrigés puis revérifiés dans Termux :
+
+| Défaut | Cause | Correction |
+|---|---|---|
+| « 0/16 filtres » au doctor | FFmpeg 9 n'affiche plus que 2 colonnes de drapeaux dans `-filters` | analyse acceptant 2 ou 3 colonnes |
+| HyperFrames « absent » | le lien `.bin` démarre par `#!/usr/bin/env node`, chemin absent sans termux-exec | HyperFrames lancé par `node` directement |
+| Bloc du registre bloqué à 25 % | `demo.html` et `index.html` déclaraient la même composition (Chromium Termux se bloque, Chrome non) | la démo est renommée en index.html dans la copie du projet |
+| Résumé des tests vide | Node 26 écrit `ℹ tests` au lieu de `# tests` | le script accepte les deux formats |
+| `--hw` en échec | encodeur matériel compilé mais inutilisable hors Android réel | repli automatique en logiciel |
+
+Ce conteneur n'est pas le téléphone : processeur x86_64, pas d'Android en dessous, pas de MediaCodec réel ni de limite thermique. Les durées seront différentes sur le realme 11 5G (Dimensity 6100+, arm64).

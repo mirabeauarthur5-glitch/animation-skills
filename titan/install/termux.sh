@@ -129,5 +129,5 @@ fi
 say "Audit final (Technical Director)"
 node bin/titan.js doctor
 say "Tests unitaires"
-npm run -s test:unit 2>&1 | grep -E '^# (tests|pass|fail)'
+npm run -s test:unit 2>&1 | grep -E '^(#|ℹ) (tests|pass|fail) '
 echo; echo "Journal complet : $LOG"

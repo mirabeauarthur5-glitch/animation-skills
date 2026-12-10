@@ -13,9 +13,17 @@ import { findFont, familyIndex } from '../assets/library.js';
 const REGISTRY = () => asset('templates', 'hyperframes');
 
 export function hyperframesBin() {
-  const local = path.join(ROOT, 'node_modules', '.bin', 'hyperframes');
+  const local = path.join(ROOT, 'node_modules', 'hyperframes', 'bin', 'hyperframes.mjs');
   if (fs.existsSync(local)) return local;
   return which('hyperframes');
+}
+
+/**
+ * Commande de lancement : le script .mjs est passé à Node lui-même, pour ne pas
+ * dépendre du shebang « #!/usr/bin/env node » (chemin absent sous Termux sans termux-exec).
+ */
+function hyperframesCmd(bin, args) {
+  return /\.m?js$/.test(bin) ? [process.execPath, [bin, ...args]] : [bin, args];
 }
 
 /** Chrome/Chromium utilisable : variable TITAN_CHROME, paquet Termux, Linux, puis Playwright. */
@@ -58,7 +66,8 @@ export function status() {
   const chrome = findChrome();
   let version = null;
   if (bin) {
-    const r = spawnSync(bin, ['--version'], { encoding: 'utf8', env: hyperframesEnv(), timeout: 30_000 });
+    const [cmd, cmdArgs] = hyperframesCmd(bin, ['--version']);
+    const r = spawnSync(cmd, cmdArgs, { encoding: 'utf8', env: hyperframesEnv(), timeout: 30_000 });
     version = (r.stdout || '').trim().split('\n').pop() || null;
   }
   const nodeOk = Number(process.versions.node.split('.')[0]) > 22 || (process.versions.node.startsWith('22.') && Number(process.versions.node.split('.')[1]) >= 19);
@@ -146,7 +155,14 @@ export function installBlock(name, projectDir) {
   const comp = item.files.find((f) => f.type === 'hyperframes:composition');
   const mainSrc = path.join(projectDir, comp ? comp.path : 'demo.html');
   if (!fs.existsSync(mainSrc)) throw new Error(`Le bloc ${name} n'a ni composition ni démo rendable`);
-  fs.copyFileSync(mainSrc, path.join(projectDir, 'index.html'));
+  const indexPath = path.join(projectDir, 'index.html');
+  if (path.resolve(mainSrc) !== path.resolve(indexPath)) {
+    // Renommage dans la copie du projet (le registre n'est pas touché) : deux racines
+    // déclarant la même composition bloquent le rendu avec Chromium sous Termux.
+    // Un fichier rangé dans un sous-dossier n'est pas une racine : on le copie seulement.
+    if (path.dirname(path.resolve(mainSrc)) === path.resolve(projectDir)) fs.renameSync(mainSrc, indexPath);
+    else fs.copyFileSync(mainSrc, indexPath);
+  }
   for (const ent of fs.readdirSync(projectDir, { withFileTypes: true, recursive: true })) {
     if (ent.isFile() && ent.name.endsWith('.html')) localizeHtml(path.join(ent.parentPath ?? ent.path, ent.name), projectDir);
   }
@@ -169,7 +185,8 @@ export async function render(projectDir, o) {
   if (o.fps) args.push('-f', String(o.fps));
   if (o.variables) args.push('--variables', JSON.stringify(o.variables));
   ensureDir(path.dirname(path.resolve(o.output)));
-  await run(st.bin, args, { cwd: projectDir, lowPriority: true, timeoutMs: 60 * 60_000, onLine: o.onLine, env: hyperframesEnv() });
+  const [cmd, cmdArgs] = hyperframesCmd(st.bin, args);
+  await run(cmd, cmdArgs, { cwd: projectDir, lowPriority: true, timeoutMs: 60 * 60_000, onLine: o.onLine, env: hyperframesEnv() });
   return path.resolve(o.output);
 }
 
