@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>SCALMIND CG — TikTok 01 (présentation)</title>
+<style>
+  :root { --navy:#0B1630; --navy2:#13224A; --navy3:#1C2F5E; --orange:#FF7A1A; --white:#FFFFFF; --mute:#8A97B8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { background:#000; }
+  body { font-family:"Inter Display","Inter",sans-serif; color:#fff; }
+  #stage { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--navy); transform-origin:0 0; }
+  .abs { position:absolute; }
+  .scene { position:absolute; inset:0; display:none; }
+  .o { color:var(--orange); }
+  /* background */
+  #bg-grid { position:absolute; inset:-200px; background-image:
+      linear-gradient(rgba(255,255,255,.045) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 2px, transparent 2px);
+    background-size:90px 90px; }
+  #bg-glow { position:absolute; width:1400px; height:1400px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,122,26,.20), rgba(255,122,26,0) 60%); left:-160px; top:200px; }
+  #bg-glow2 { position:absolute; width:1200px; height:1200px; border-radius:50%;
+    background:radial-gradient(circle, rgba(60,100,220,.28), rgba(60,100,220,0) 62%); left:200px; top:900px; }
+  #vignette { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%); pointer-events:none; }
+  #flash { position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; }
+
+  /* logo icon */
+  .bar { position:absolute; bottom:0; width:44px; background:var(--orange); border-radius:8px 8px 3px 3px; transform-origin:50% 100%; }
+  .dot { position:absolute; width:40px; height:40px; border-radius:50%; background:#fff; }
+  .wordmark { font-weight:900; letter-spacing:-2px; white-space:nowrap; }
+  .wordmark .cg { color:var(--orange); font-size:.48em; letter-spacing:0; margin-left:.18em; vertical-align:.62em; }
+
+  /* phones */
+  .phone { position:absolute; width:440px; height:900px; border-radius:64px; background:#05091A;
+    box-shadow:0 0 0 3px #2A3A66, 0 40px 120px rgba(0,0,0,.55), 0 0 80px rgba(255,122,26,.10); padding:18px; }
+  .phone .screen { position:relative; width:100%; height:100%; border-radius:48px; overflow:hidden; background:#fff; }
+  .phone .notch { position:absolute; top:30px; left:50%; width:120px; height:30px; margin-left:-60px; border-radius:20px; background:#05091A; z-index:5; }
+
+  .big { font-weight:900; letter-spacing:-3px; line-height:1.02; text-align:center; }
+  .chip { position:absolute; padding:18px 34px; border-radius:999px; font-weight:800; font-size:44px; background:var(--orange); color:var(--navy); white-space:nowrap; box-shadow:0 14px 40px rgba(255,122,26,.35); }
+  .chip.ghost { background:rgba(255,255,255,.08); color:#fff; box-shadow:none; border:3px solid rgba(255,255,255,.25); }
+  .tag { position:absolute; padding:10px 20px; border-radius:12px; font-weight:800; font-size:26px; letter-spacing:1px; text-transform:uppercase; background:rgba(11,22,48,.85); color:var(--orange); border:2px solid var(--orange); }
+
+  /* captions */
+  #cap { position:absolute; left:70px; width:840px; top:1360px; text-align:center; font-weight:900; font-size:66px; line-height:1.12; letter-spacing:-1px; }
+  #cap span { display:inline-block; margin:0 10px; text-shadow:0 6px 0 rgba(0,0,0,.35), 0 0 30px rgba(0,0,0,.6); }
+
+  /* skeleton blocks */
+  .sk { position:absolute; background:#E4E7EE; border-radius:10px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg-grid"></div>
+  <div id="bg-glow"></div>
+  <div id="bg-glow2"></div>
+
+  <!-- ============ PLAN 1 : LOGO ============ -->
+  <div class="scene" id="s1">
+    <div class="abs" id="s1-icon" style="left:390px; top:620px; width:300px; height:300px;">
+      <div class="bar" id="b1" style="left:40px;  height:110px;"></div>
+      <div class="bar" id="b2" style="left:118px; height:180px;"></div>
+      <div class="bar" id="b3" style="left:196px; height:260px;"></div>
+      <div class="dot" id="s1-dot" style="left:250px; top:-28px;"></div>
+      <div class="abs" id="s1-ring" style="left:270px; top:-8px; width:0; height:0;"><div style="position:absolute; left:-60px; top:-60px; width:120px; height:120px; border-radius:50%; border:6px solid #fff;"></div></div>
+    </div>
+    <div class="abs wordmark" id="s1-word" style="left:0; width:1080px; text-align:center; top:980px; font-size:130px;">SCALMIND<span class="cg">CG</span></div>
+    <div class="abs" id="s1-line" style="left:340px; top:1150px; width:400px; height:8px; background:var(--orange); border-radius:4px; transform-origin:0 50%;"></div>
+  </div>
+
+  <!-- ============ PLAN 2 : LE PROBLÈME ============ -->
+  <div class="scene" id="s2">
+    <div class="abs big" id="s2-t1" style="left:60px; width:960px; top:190px; font-size:92px;">Ton commerce<br>est <span class="o">bon.</span></div>
+    <div class="abs big" id="s2-t2" style="left:60px; width:960px; top:190px; font-size:86px;">Mais en ligne,<br><span class="o">personne</span> ne le voit.</div>
+    <div class="phone" id="s2-phone" style="left:320px; top:520px;">
+      <div class="notch"></div>
+      <div class="screen" id="s2-screen" style="background:#F0F2F5;">
+        <!-- page vide -->
+        <div class="abs" id="s2-fb" style="inset:0;">
+          <div class="abs" style="left:0; top:0; width:100%; height:200px; background:linear-gradient(135deg,#C9CED8,#B7BDC9);"></div>
+          <div class="abs" style="left:30px; top:140px; width:130px; height:130px; border-radius:50%; background:#D9DDE4; border:6px solid #F0F2F5;"></div>
+          <div class="abs" style="left:30px; top:290px; font:800 32px Inter; color:#333;">Ma Boutique</div>
+          <div class="abs" style="left:30px; top:335px; font:500 22px Inter; color:#888;">0 mention J'aime · 3 abonnés</div>
+          <div class="sk" style="left:30px; top:390px; width:340px; height:22px;"></div>
+          <div class="sk" style="left:30px; top:425px; width:250px; height:22px;"></div>
+          <div class="abs" style="left:20px; top:480px; width:364px; height:300px; background:#fff; border-radius:16px;">
+            <div class="sk" style="left:20px; top:20px; width:60px; height:60px; border-radius:50%;"></div>
+            <div class="sk" style="left:96px; top:28px; width:160px; height:18px;"></div>
+            <div class="sk" style="left:96px; top:56px; width:100px; height:14px;"></div>
+            <div class="abs" style="left:20px; top:100px; width:324px; height:170px; border-radius:12px; background:#D4D8E0; filter:blur(3px);"></div>
+          </div>
+          <div class="abs" style="left:0; width:100%; top:800px; text-align:center; font:600 22px Inter; color:#999;">Dernière publication : il y a 8 mois</div>
+        </div>
+        <!-- statut flou -->
+        <div class="abs" id="s2-status" style="inset:0; background:#111;">
+          <div class="abs" style="left:40px; top:120px; width:280px; height:420px; border-radius:30px; background:linear-gradient(160deg,#6b5a4a,#2d3a3a); filter:blur(18px);"></div>
+          <div class="abs" style="left:80px; top:460px; width:260px; height:200px; border-radius:50%; background:#9a7b5c; filter:blur(26px); opacity:.7;"></div>
+          <div class="abs" style="left:20px; top:70px; width:364px; height:6px; display:flex; gap:6px;">
+            <div style="flex:1; background:rgba(255,255,255,.9); border-radius:3px;"></div>
+            <div style="flex:1; background:rgba(255,255,255,.35); border-radius:3px;"></div>
+            <div style="flex:1; background:rgba(255,255,255,.35); border-radius:3px;"></div>
+          </div>
+          <div class="abs" style="left:30px; top:95px; width:56px; height:56px; border-radius:50%; background:#444;"></div>
+          <div class="abs" style="left:100px; top:108px; font:700 24px Inter; color:#fff;">Mon statut</div>
+          <div class="abs" style="left:0; width:100%; top:690px; text-align:center; font:700 30px Inter; color:rgba(255,255,255,.75); filter:blur(1.5px);">promo dispo écrivez-moi…</div>
+        </div>
+      </div>
+    </div>
+    <!-- compteur vues -->
+    <div class="abs" id="s2-views" style="left:610px; top:1240px; padding:22px 34px; border-radius:24px; background:#fff; color:var(--navy); font-weight:900; font-size:48px; box-shadow:0 20px 60px rgba(0,0,0,.4);">
+      <svg width="52" height="36" viewBox="0 0 52 36" style="vertical-align:-4px; margin-right:10px;"><path d="M2 18C10 6 18 2 26 2s16 4 24 16c-8 12-16 16-24 16S10 30 2 18z" fill="none" stroke="#0B1630" stroke-width="4"/><circle cx="26" cy="18" r="7" fill="#0B1630"/><line x1="6" y1="33" x2="46" y2="3" stroke="#FF7A1A" stroke-width="5" stroke-linecap="round"/></svg>0 vue
+    </div>
+  </div>
+
+  <!-- ============ PLAN 3 : QUI ON EST ============ -->
+  <div class="scene" id="s3">
+    <div class="abs wordmark" id="s3-title" style="left:0; width:1080px; text-align:center; top:250px; font-size:140px;">SCALMIND<span class="cg">CG</span></div>
+    <div class="abs" id="s3-sub" style="left:0; width:1080px; text-align:center; top:440px; font-weight:800; font-size:52px; color:#C9D3EE;">agence de création <span class="o">digitale</span></div>
+    <svg class="abs" id="s3-svg" width="1080" height="760" style="left:0; top:560px;" viewBox="0 0 1080 760">
+      <path id="s3-path" d="M760 170 C 720 420, 420 380, 300 590" fill="none" stroke="#FF7A1A" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 0"/>
+      <path id="s3-path-glow" d="M760 170 C 720 420, 420 380, 300 590" fill="none" stroke="#FF7A1A" stroke-width="34" stroke-linecap="round" opacity=".18"/>
+    </svg>
+    <div class="abs" id="s3-pinA" style="left:760px; top:730px;">
+      <div class="abs" id="s3-ringA" style="left:-70px; top:-70px; width:140px; height:140px; border-radius:50%; border:5px solid var(--orange);"></div>
+      <div class="abs" style="left:-24px; top:-24px; width:48px; height:48px; border-radius:50%; background:var(--orange); box-shadow:0 0 0 10px rgba(255,122,26,.25);"></div>
+      <div class="abs" id="s3-labA" style="right:60px; top:-48px; font-weight:900; font-size:72px; white-space:nowrap;">Brazzaville</div>
+    </div>
+    <div class="abs" id="s3-pinB" style="left:300px; top:1150px;">
+      <div class="abs" id="s3-ringB" style="left:-70px; top:-70px; width:140px; height:140px; border-radius:50%; border:5px solid var(--orange);"></div>
+      <div class="abs" style="left:-24px; top:-24px; width:48px; height:48px; border-radius:50%; background:#fff; box-shadow:0 0 0 10px rgba(255,255,255,.2);"></div>
+      <div class="abs" id="s3-labB" style="left:60px; top:-48px; font-weight:900; font-size:72px; white-space:nowrap;">Pointe-Noire</div>
+    </div>
+    <div class="abs" id="s3-cg" style="left:0; width:1080px; top:1250px; text-align:center; font-weight:800; font-size:34px; letter-spacing:8px; color:var(--mute);">RÉPUBLIQUE DU CONGO · 242</div>
+  </div>
+
+  <!-- ============ PLAN 4 : CE QU'ON FAIT ============ -->
+  <div class="scene" id="s4">
+    <div class="abs" id="s4-count" style="left:80px; top:200px; font-weight:800; font-size:34px; letter-spacing:6px; color:var(--mute);">CE QU'ON FAIT</div>
+    <div class="abs" id="s4-dots" style="left:820px; top:206px; display:flex; gap:14px;">
+      <div class="s4d" style="width:56px; height:12px; border-radius:6px; background:#fff;"></div>
+      <div class="s4d" style="width:56px; height:12px; border-radius:6px; background:#fff;"></div>
+      <div class="s4d" style="width:56px; height:12px; border-radius:6px; background:#fff;"></div>
+    </div>
+
+    <!-- 4a sites web -->
+    <div class="abs" id="s4a" style="inset:0;">
+      <div class="abs big" id="s4a-t" style="left:80px; top:260px; font-size:118px; text-align:left;">Sites <span class="o">web</span></div>
+      <div class="phone" id="s4a-phone" style="left:320px; top:440px; width:440px;">
+        <div class="notch"></div>
+        <div class="screen" style="background:#0E1424;">
+          <div class="abs" style="left:24px; top:80px; font:900 24px Inter; color:#fff; letter-spacing:1px;">BÂTI<span style="color:#FF7A1A">PRO</span></div>
+          <div class="abs" style="right:24px; top:84px; width:34px; height:4px; background:#fff; box-shadow:0 10px 0 #fff, 0 20px 0 #fff;"></div>
+          <div class="abs" style="left:24px; top:150px; font:900 46px Inter; color:#fff; line-height:1.05; width:360px;">On construit<br>votre <span style="color:#FF7A1A">avenir.</span></div>
+          <!-- 3D cube stack -->
+          <div class="abs" id="s4a-3d" style="left:202px; top:470px; width:0; height:0; perspective:900px;">
+            <div id="s4a-rot" style="position:absolute; transform-style:preserve-3d;">
+              <!-- built in JS -->
+            </div>
+          </div>
+          <div class="abs" style="left:24px; top:720px; width:356px; height:70px; border-radius:16px; background:#FF7A1A; font:800 26px Inter; color:#0B1630; text-align:center; line-height:70px;">Demander un devis</div>
+          <div class="abs" style="left:24px; top:810px; width:170px; height:40px; border-radius:10px; background:#1E2740;"></div>
+          <div class="abs" style="left:210px; top:810px; width:170px; height:40px; border-radius:10px; background:#1E2740;"></div>
+        </div>
+      </div>
+      <div class="tag" id="s4a-tag" style="left:640px; top:1290px;">Projet concept</div>
+    </div>
+
+    <!-- 4b motion design -->
+    <div class="abs" id="s4b" style="inset:0;">
+      <div class="abs big" id="s4b-t" style="left:80px; top:260px; font-size:118px; text-align:left;">Motion <span class="o">design</span></div>
+      <div class="abs" id="s4b-frame" style="left:140px; top:460px; width:800px; height:800px; border-radius:40px; overflow:hidden; background:#FF7A1A; box-shadow:0 40px 120px rgba(0,0,0,.5);">
+        <div class="abs" id="s4b-burst" style="left:400px; top:420px; width:0; height:0;"></div>
+        <div class="abs" id="s4b-prod" style="left:290px; top:220px; width:220px; height:380px;">
+          <div class="abs" style="left:60px; top:0; width:100px; height:60px; border-radius:16px 16px 0 0; background:#0B1630;"></div>
+          <div class="abs" style="left:0; top:50px; width:220px; height:330px; border-radius:40px; background:linear-gradient(90deg,#fff,#E8ECF5 60%,#C9D1E6); box-shadow:0 30px 60px rgba(0,0,0,.25);"></div>
+          <div class="abs" style="left:30px; top:170px; width:160px; height:90px; border-radius:14px; background:#0B1630; color:#fff; font:900 30px Inter; text-align:center; line-height:90px;">FRESH</div>
+        </div>
+        <div class="abs" id="s4b-k1" style="left:0; width:800px; top:60px; text-align:center; font-weight:900; font-size:96px; color:#0B1630; letter-spacing:-3px;">NOUVEAU</div>
+        <div class="abs" id="s4b-k2" style="left:520px; top:560px; width:220px; height:220px; border-radius:50%; background:#0B1630; color:#fff; font-weight:900; font-size:64px; text-align:center; line-height:220px;">-20%</div>
+        <div class="abs" id="s4b-k3" style="left:0; width:800px; top:660px; padding-left:60px; font-weight:900; font-size:44px; color:#0B1630;">Dispo à Poto-Poto</div>
+      </div>
+      <div class="tag" id="s4b-tag" style="left:640px; top:1290px;">Exemple de pub</div>
+    </div>
+
+    <!-- 4c montage -->
+    <div class="abs" id="s4c" style="inset:0;">
+      <div class="abs big" id="s4c-t" style="left:80px; top:260px; font-size:118px; text-align:left;">Montage <span class="o">vidéo</span></div>
+      <div class="abs" id="s4c-L" style="left:80px; top:460px; width:452px; height:800px; border-radius:36px 0 0 36px; overflow:hidden; background:#3A3A3A;">
+        <div class="abs" id="s4c-Lin" style="inset:0; filter:grayscale(1) brightness(.75) blur(1px);">
+          <div class="abs" style="inset:0; background:linear-gradient(180deg,#8a8378,#5a554e);"></div>
+          <div class="abs" style="left:150px; top:300px; width:150px; height:260px; border-radius:30px; background:#ddd;"></div>
+          <div class="abs" style="left:190px; top:260px; width:70px; height:50px; border-radius:10px 10px 0 0; background:#777;"></div>
+          <div class="abs" style="left:0; top:560px; width:100%; height:240px; background:#6d655b;"></div>
+        </div>
+        <div class="abs" style="left:24px; top:24px; padding:8px 18px; border-radius:10px; background:rgba(0,0,0,.6); font:800 28px Inter; color:#ccc;">AVANT · brut</div>
+      </div>
+      <div class="abs" id="s4c-R" style="left:548px; top:460px; width:452px; height:800px; border-radius:0 36px 36px 0; overflow:hidden; background:#1a2340;">
+        <div class="abs" id="s4c-Rin" style="inset:0;">
+          <div class="abs" style="inset:0; background:linear-gradient(180deg,#FF9A4A,#FF7A1A 40%,#B9480A);"></div>
+          <div class="abs" id="s4c-rays" style="left:226px; top:420px; width:0; height:0;"></div>
+          <div class="abs" style="left:150px; top:300px; width:150px; height:260px; border-radius:30px; background:linear-gradient(90deg,#fff,#E8ECF5 60%,#C9D1E6); box-shadow:0 20px 50px rgba(0,0,0,.3);"></div>
+          <div class="abs" style="left:190px; top:260px; width:70px; height:50px; border-radius:10px 10px 0 0; background:#0B1630;"></div>
+          <div class="abs" style="left:0; top:560px; width:100%; height:240px; background:#0B1630;"></div>
+        </div>
+        <div class="abs" id="s4c-sub" style="left:0; width:452px; top:610px; text-align:center; font:900 52px Inter; color:#fff; text-shadow:0 5px 0 #0B1630;">Dispo <span style="color:#FF7A1A; background:#fff; padding:0 10px; border-radius:8px;">ici !</span></div>
+        <div class="abs" style="right:24px; top:24px; padding:8px 18px; border-radius:10px; background:#fff; font:800 28px Inter; color:#0B1630;">APRÈS · monté</div>
+        <div class="abs" id="s4c-speed" style="left:24px; top:700px; padding:6px 16px; border-radius:10px; background:#0B1630; font:900 30px Inter; color:#FF7A1A;">x2</div>
+      </div>
+      <div class="abs" id="s4c-split" style="left:532px; top:440px; width:16px; height:840px; border-radius:8px; background:#fff; box-shadow:0 0 30px rgba(255,255,255,.6);"></div>
+    </div>
+  </div>
+
+  <!-- ============ PLAN 5 : NOS OUTILS ============ -->
+  <div class="scene" id="s5">
+    <div class="abs big" id="s5-t" style="left:60px; width:960px; top:200px; font-size:88px;">Nos propres <span class="o">outils</span></div>
+    <div class="abs" id="s5-sub" style="left:60px; width:960px; top:310px; text-align:center; font-weight:700; font-size:40px; color:#C9D3EE;">créés pour les commerçants</div>
+    <!-- SmartCaisse -->
+    <div class="phone" id="s5-p1" style="left:70px; top:430px; width:430px; height:880px;">
+      <div class="notch"></div>
+      <div class="screen" style="background:#F4F6FB;">
+        <div class="abs" style="left:0; top:0; width:100%; height:190px; background:#0B1630;"></div>
+        <div class="abs" style="left:26px; top:78px; font:900 30px Inter; color:#fff;">Smart<span style="color:#FF7A1A">Caisse</span></div>
+        <div class="abs" style="left:26px; top:124px; font:600 20px Inter; color:#8A97B8;">Ventes du jour</div>
+        <div class="abs" id="s5-total" style="left:26px; top:210px; font:900 50px Inter; color:#0B1630;">0 FCFA</div>
+        <div class="abs" style="left:26px; top:300px; font:800 22px Inter; color:#0B1630;">STOCK</div>
+        <div class="abs" style="left:26px; top:340px; width:342px;">
+          <div style="font:600 20px Inter; color:#444; margin-bottom:8px;">Riz 25 kg</div>
+          <div style="height:16px; border-radius:8px; background:#E1E5EF;"><div id="s5-st1" style="height:16px; width:80%; border-radius:8px; background:#FF7A1A;"></div></div>
+          <div style="font:600 20px Inter; color:#444; margin:18px 0 8px;">Huile 5 L</div>
+          <div style="height:16px; border-radius:8px; background:#E1E5EF;"><div id="s5-st2" style="height:16px; width:60%; border-radius:8px; background:#0B1630;"></div></div>
+        </div>
+        <div class="abs" style="left:26px; top:530px; font:800 22px Inter; color:#0B1630;">DETTES CLIENTS</div>
+        <div class="abs" id="s5-debts" style="left:20px; top:570px; width:354px;">
+          <div class="debt" style="display:flex; justify-content:space-between; padding:16px 18px; margin-bottom:10px; border-radius:14px; background:#fff; font:700 22px Inter; color:#333;"><span>Maman Nicole</span><span style="color:#FF7A1A">5 000</span></div>
+          <div class="debt" style="display:flex; justify-content:space-between; padding:16px 18px; margin-bottom:10px; border-radius:14px; background:#fff; font:700 22px Inter; color:#333;"><span>Papa Jean</span><span style="color:#FF7A1A">12 500</span></div>
+          <div class="debt" style="display:flex; justify-content:space-between; padding:16px 18px; margin-bottom:10px; border-radius:14px; background:#fff; font:700 22px Inter; color:#333;"><span>Grâce</span><span style="color:#2BA84A">Payé ✓</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- Boutique WhatsApp -->
+    <div class="phone" id="s5-p2" style="left:580px; top:430px; width:430px; height:880px;">
+      <div class="notch"></div>
+      <div class="screen" style="background:#fff;">
+        <div class="abs" style="left:26px; top:80px; font:900 28px Inter; color:#0B1630;">Ma Boutique</div>
+        <div class="abs" style="left:26px; top:120px; font:600 20px Inter; color:#888;">Livraison à Brazza</div>
+        <div class="abs" style="left:20px; top:170px; width:354px; display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+          <div style="height:200px; border-radius:18px; background:#FFE7D6;"><div style="margin:30px auto 0; width:80px; height:100px; border-radius:16px; background:#FF7A1A;"></div><div style="font:800 20px Inter; color:#0B1630; text-align:center; margin-top:16px;">8 500 F</div></div>
+          <div style="height:200px; border-radius:18px; background:#E3E8F6;"><div style="margin:30px auto 0; width:100px; height:100px; border-radius:50%; background:#0B1630;"></div><div style="font:800 20px Inter; color:#0B1630; text-align:center; margin-top:16px;">12 000 F</div></div>
+          <div style="height:200px; border-radius:18px; background:#E3E8F6;"><div style="margin:30px auto 0; width:110px; height:90px; border-radius:12px; background:#1C2F5E;"></div><div style="font:800 20px Inter; color:#0B1630; text-align:center; margin-top:26px;">4 000 F</div></div>
+          <div style="height:200px; border-radius:18px; background:#FFE7D6;"><div style="margin:30px auto 0; width:70px; height:110px; border-radius:30px; background:#FF7A1A;"></div><div style="font:800 20px Inter; color:#0B1630; text-align:center; margin-top:6px;">6 500 F</div></div>
+        </div>
+        <div class="abs" id="s5-btn" style="left:20px; top:640px; width:354px; height:84px; border-radius:20px; background:#25D366; font:800 26px Inter; color:#fff; text-align:center; line-height:84px;">Commander sur WhatsApp</div>
+        <div class="abs" id="s5-notif" style="left:14px; top:60px; width:366px; padding:18px; border-radius:22px; background:#fff; box-shadow:0 16px 40px rgba(0,0,0,.25); display:flex; gap:14px; align-items:center;">
+          <div style="width:58px; height:58px; border-radius:16px; background:#25D366; flex:none; display:flex; align-items:center; justify-content:center;">
+            <svg width="34" height="34" viewBox="0 0 34 34"><path d="M17 3a14 14 0 0 0-12 21l-2 7 7-2A14 14 0 1 0 17 3z" fill="#fff"/></svg>
+          </div>
+          <div><div style="font:800 21px Inter; color:#111;">Nouvelle commande</div><div style="font:600 18px Inter; color:#666; margin-top:4px;">2 articles · Moungali · 20 500 F</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="abs" id="s5-tap" style="left:0; top:0; width:70px; height:70px; border-radius:50%; background:rgba(255,255,255,.55); border:4px solid #fff;"></div>
+  </div>
+
+  <!-- ============ PLAN 6 : LA MÉTHODE ============ -->
+  <div class="scene" id="s6">
+    <div class="abs big" id="s6-t" style="left:60px; width:960px; top:200px; font-size:84px;">Tu vois ta <span class="o">démo</span><br>avant de payer.</div>
+    <div class="abs" id="s6-rail" style="left:216px; top:560px; width:10px; height:690px; border-radius:5px; background:rgba(255,255,255,.12);"></div>
+    <div class="abs" id="s6-railfill" style="left:216px; top:560px; width:10px; height:690px; border-radius:5px; background:var(--orange); transform-origin:50% 0;"></div>
+    <div id="s6-steps"></div>
+  </div>
+
+  <!-- ============ PLAN 7 : CTA ============ -->
+  <div class="scene" id="s7">
+    <div class="abs" id="s7-logo" style="left:0; top:300px; width:1080px; height:200px;">
+      <div class="abs" id="s7-icon" style="left:150px; top:20px; width:170px; height:170px;">
+        <div class="bar" style="left:14px;  width:30px; height:70px; border-radius:6px 6px 2px 2px;"></div>
+        <div class="bar" style="left:62px;  width:30px; height:112px; border-radius:6px 6px 2px 2px;"></div>
+        <div class="bar" style="left:110px; width:30px; height:160px; border-radius:6px 6px 2px 2px;"></div>
+        <div class="dot" style="left:144px; top:-22px; width:28px; height:28px;"></div>
+      </div>
+      <div class="abs wordmark" id="s7-word" style="left:350px; top:46px; font-size:116px;">SCALMIND<span class="cg">CG</span></div>
+    </div>
+    <div class="abs" id="s7-cities" style="left:0; width:1080px; top:530px; text-align:center; font-weight:800; font-size:44px; color:#C9D3EE; letter-spacing:2px;">Brazzaville <span class="o">|</span> Pointe-Noire</div>
+    <div class="abs big" id="s7-t" style="left:60px; width:960px; top:700px; font-size:96px;">Ton commerce<br>mérite d'être <span class="o">vu.</span></div>
+    <div class="abs" id="s7-cta" style="left:90px; top:1010px; width:900px; height:250px; border-radius:40px; background:#fff; box-shadow:0 30px 90px rgba(0,0,0,.45), 0 0 0 8px rgba(255,122,26,.0);">
+      <div class="abs" style="left:40px; top:56px; width:136px; height:136px; border-radius:32px; background:var(--orange);">
+        <svg width="136" height="136" viewBox="0 0 136 136"><path d="M34 40h68a10 10 0 0 1 10 10v34a10 10 0 0 1-10 10H62l-20 16v-16h-8a10 10 0 0 1-10-10V50a10 10 0 0 1 10-10z" fill="#0B1630"/><circle cx="50" cy="67" r="6" fill="#fff"/><circle cx="68" cy="67" r="6" fill="#fff"/><circle cx="86" cy="67" r="6" fill="#fff"/></svg>
+      </div>
+      <div class="abs" style="left:210px; top:44px; font-weight:800; font-size:44px; color:var(--navy);">Écris en commentaire</div>
+      <div class="abs" id="s7-demo" style="left:210px; top:104px; font-weight:900; font-size:104px; color:var(--orange); letter-spacing:-3px; white-space:nowrap;">« <span id="s7-typed"></span><span id="s7-caret" style="color:var(--navy);">|</span> »</div>
+    </div>
+    <div class="abs" id="s7-hand" style="left:830px; top:1200px; font-size:96px;">
+      <svg width="110" height="110" viewBox="0 0 110 110"><path d="M55 10v58M30 45l25 25 25-25" fill="none" stroke="#FF7A1A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+
+  <div id="cap"></div>
+  <div id="vignette"></div>
+  <div id="flash"></div>
+</div>
+
+<script>
+// ---------- timing ----------
+const FPS = 30, DUR = 30;
+const VO = 1.8; // décalage de la voix off (après le logo)
+// minutage ElevenLabs (secondes depuis le début de la voix off)
+const WORDS = [["Ton",0,.16],["commerce",.24,.56],["est",.64,.72],["bon.",.84,1.36],["Mais",1.52,1.68],["en",1.84,1.92],["ligne,",2,2.48],["personne",2.64,2.88],["ne",2.96,3.04],["le",3.08,3.12],["voit.",3.2,3.44],
+["SCALMIND",3.84,4.4],["CG,",4.48,4.96],["c'est",5,5.12],["une",5.2,5.28],["agence",5.36,5.6],["de",5.64,5.68],["création",5.76,6.08],["digitale",6.16,6.72],["basée",6.8,7.04],["à",7.08,7.12],["Brazzaville",7.2,7.76],["et",7.8,7.84],["Pointe-Noire.",7.92,8.8],
+["On",8.88,8.96],["crée",9,9.12],["des",9.2,9.28],["sites",9.4,9.52],["qui",9.56,9.6],["inspirent",9.68,10.08],["confiance,",10.2,10.88],["des",10.96,11.04],["vidéos",11.12,11.36],["qui",11.44,11.52],["font",11.6,11.68],["vendre,",11.76,12.32],["et",12.4,12.48],["des",12.52,12.56],["montages",12.68,13.04],["qui",13.16,13.28],["arrêtent",13.44,13.64],["le",13.68,13.72],["scroll.",13.76,14.48],
+["Et",14.52,14.56],["on",14.6,14.64],["développe",14.72,15.04],["nos",15.12,15.2],["propres",15.28,15.68],["outils",15.76,15.92],["pour",16,16.08],["les",16.12,16.16],["commerçants :",16.24,16.64],["caisse,",17.067,17.52],["stock,",17.6,18.16],["commandes",18.28,18.48],["sur",18.52,18.56],["WhatsApp.",18.64,19.44],
+["Avec",19.48,19.68],["nous,",19.76,20.08],["tu",20.16,20.24],["vois",20.28,20.4],["ta",20.48,20.56],["démo",20.64,20.96],["avant",21.04,21.28],["de",21.32,21.36],["payer.",21.44,22],
+["Ton",22.08,22.16],["commerce",22.24,22.64],["mérite",22.72,23.04],["d'être",23.08,23.36],["vu.",23.44,23.84],["Écris",23.92,24.24],["«DÉMO»",24.32,24.64],["en",24.72,24.8],["commentaire.",24.96,25.52]];
+const W = i => WORDS[i][1] + VO; // début absolu du mot i
+const KEY = new Set(["sites","confiance,","vidéos","vendre,","montages","scroll.","outils","caisse,","stock,","WhatsApp.","digitale","Brazzaville","Pointe-Noire.","SCALMIND","CG,"]);
+
+// Plans (secondes absolues)
+const P = { s1:[0, W(0)], s2:[W(0), W(11)-.1], s3:[W(11)-.1, W(24)], s4:[W(24), W(43)], s5:[W(43), W(57)], s6:[W(57), W(66)], s7:[W(66), DUR] };
+window.CUTS = Object.values(P).map(p=>p[0]).slice(1);
+
+// ---------- helpers ----------
+const $ = id => document.getElementById(id);
+const clamp = (x,a=0,b=1) => Math.min(b, Math.max(a, x));
+const pr = (t,a,b) => clamp((t-a)/(b-a));
+const eo = x => 1 - Math.pow(1-x, 3);
+const eo5 = x => 1 - Math.pow(1-x, 5);
+const eio = x => x<.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2,3)/2;
+const ei = x => x*x*x;
+const back = x => { const c1=1.70158, c3=c1+1; return 1 + c3*Math.pow(x-1,3) + c1*Math.pow(x-1,2); };
+const elastic = x => x===0?0:x===1?1:Math.pow(2,-10*x)*Math.sin((x*10-.75)*(2*Math.PI)/3)+1;
+const lerp = (a,b,x) => a + (b-a)*x;
+function st(el, o){ el = typeof el==='string' ? $(el) : el; for (const k in o) el.style[k] = o[k]; }
+// apparition standard : glisse + fondu
+function inUp(el, t, t0, d=.45, dist=80){ const x = eo(pr(t,t0,t0+d)); st(el,{opacity:x, transform:`translateY(${(1-x)*dist}px)`}); return x; }
+function popIn(el, t, t0, d=.45, extra=''){ const x = pr(t,t0,t0+d); const s = x<=0?0:back(x); st(el,{opacity:clamp(x*3), transform:`scale(${s}) ${extra}`}); return x; }
+
+// ---------- build dynamic parts ----------
+// cubes 3D (plan 4a)
+(function(){
+  const rot = $('s4a-rot'); const S = 70;
+  const cubes = [[0,0,0],[S,0,0],[0,0,S],[S,0,S],[0,-S,0],[S,-S,0],[0,-S,S],[0,-2*S,0]];
+  for (const [x,y,z] of cubes){
+    const c = document.createElement('div'); c.style.cssText = `position:absolute; transform-style:preserve-3d; transform:translate3d(${x-S}px,${y}px,${z-S/2}px);`;
+    const faces = [[`rotateY(0deg) translateZ(${S/2}px)`,'#FF7A1A'],[`rotateY(90deg) translateZ(${S/2}px)`,'#D9600F'],[`rotateY(180deg) translateZ(${S/2}px)`,'#FF7A1A'],[`rotateY(-90deg) translateZ(${S/2}px)`,'#D9600F'],[`rotateX(90deg) translateZ(${S/2}px)`,'#FFB27A'],[`rotateX(-90deg) translateZ(${S/2}px)`,'#9E4208']];
+    for (const [tr,col] of faces){ const f = document.createElement('div'); f.style.cssText = `position:absolute; left:${-S/2}px; top:${-S/2}px; width:${S}px; height:${S}px; background:${col}; border:2px solid rgba(11,22,48,.55); transform:${tr}; backface-visibility:hidden;`; c.appendChild(f); }
+    rot.appendChild(c);
+  }
+})();
+// rayons (burst) plan 4b et 4c
+function rays(id, n, len, w, col){ const h = $(id); for (let i=0;i<n;i++){ const r=document.createElement('div'); r.style.cssText=`position:absolute; left:0; top:${-w/2}px; width:${len}px; height:${w}px; background:${col}; transform-origin:0 50%; transform:rotate(${i*360/n}deg);`; h.appendChild(r);} }
+rays('s4b-burst', 16, 700, 70, 'rgba(255,255,255,.18)');
+rays('s4c-rays', 12, 500, 50, 'rgba(255,255,255,.18)');
+// étapes plan 6
+const STEPS = [["Étude","On étudie ton commerce"],["Démo","Tu vois ton site"],["Validation","Tu valides"],["En ligne","Ton site est en ligne"]];
+(function(){
+  const h = $('s6-steps');
+  STEPS.forEach(([a,b],i)=>{
+    const y = 560 + i*230;
+    h.insertAdjacentHTML('beforeend', `
+      <div class="abs s6-node" id="s6n${i}" style="left:221px; top:${y}px;">
+        <div class="abs s6-c" style="left:-56px; top:-56px; width:112px; height:112px; border-radius:50%; background:#13224A; border:6px solid rgba(255,255,255,.2); font:900 46px Inter; color:#8A97B8; text-align:center; line-height:100px;">${i+1}</div>
+      </div>
+      <div class="abs s6-lab" id="s6l${i}" style="left:320px; top:${y-64}px;">
+        <div style="font-weight:900; font-size:72px; letter-spacing:-2px;">${a}</div>
+        <div style="font-weight:600; font-size:34px; color:#C9D3EE; margin-top:2px;">${b}</div>
+      </div>`);
+  });
+})();
+// sous-titres : groupes de mots (plans 3, 4, 5)
+// groupes de mots (indices dans WORDS) affichés ensemble
+const groups = [[11,12],[13,14,15],[16,17,18],[19,20,21],[22,23],[24,25,26,27],[28,29,30],[31,32],[33,34,35],[36,37,38],[39,40,41,42],[43,44,45],[46,47,48],[49,50,51],[52,53],[54,55,56]];
+
+// ---------- render ----------
+const scenes = ['s1','s2','s3','s4','s5','s6','s7'];
+function show(id, t){ const [a,b] = P[id]; const v = t>=a-0.001 && t<b; $(id).style.display = v?'block':'none'; return v; }
+
+window.renderFrame = function(t){
+  // fond
+  st('bg-grid',{transform:`translate(${(t*18)%90}px, ${(t*30)%90}px)`});
+  st('bg-glow',{transform:`translate(${Math.sin(t*.6)*120}px, ${Math.cos(t*.4)*160}px)`});
+  st('bg-glow2',{transform:`translate(${Math.cos(t*.5)*140}px, ${Math.sin(t*.35)*120}px)`});
+  // flash léger aux coupes
+  let fl = 0; for (const c of CUTS){ const d = t - c; if (d>=0 && d<.18) fl = Math.max(fl, (1-d/.18)*.10); }
+  st('flash',{opacity:fl});
+
+  // ===== Plan 1 =====
+  if (show('s1',t)){
+    const T = t;
+    [['b1',.10],['b2',.28],['b3',.46]].forEach(([id,t0])=>{ const x = pr(T,t0,t0+.35); st(id,{transform:`scaleY(${x<=0?0:back(x)})`, opacity:x>0?1:0}); });
+    const dt = .78; const dx = pr(T,dt,dt+.3);
+    st('s1-dot',{transform:`scale(${dx<=0?0:elastic(dx)})`});
+    const rx = pr(T,dt,dt+.6); st('s1-ring',{transform:`scale(${lerp(.3,3.2,eo(rx))})`, opacity: rx>0? (1-rx):0});
+    inUp('s1-word', T, .95, .4, 60);
+    const lx = eo(pr(T,1.15,1.5)); st('s1-line',{transform:`scaleX(${lx})`});
+    // impact : petite secousse
+    const sh = pr(T,dt,dt+.25); const amp = sh>0&&sh<1 ? (1-sh)*14 : 0;
+    const zoom = 1 + eo(pr(T,1.5,1.8))*.08;
+    st('s1',{transform:`translate(${Math.sin(T*90)*amp}px, ${Math.cos(T*77)*amp}px) scale(${zoom})`, opacity: 1 - pr(T,1.65,1.8)});
+  }
+
+  // ===== Plan 2 =====
+  if (show('s2',t)){
+    const a = P.s2[0];
+    const t1 = inUp('s2-t1', t, a, .4, 60);
+    const out1 = pr(t, W(4)-.12, W(4)+.05);
+    if (out1>0) st('s2-t1',{opacity:1-out1, transform:`translateY(${-out1*60}px)`});
+    if (t >= W(4)-.05) inUp('s2-t2', t, W(4)-.05, .35, 60); else st('s2-t2',{opacity:0});
+    // téléphone
+    const pin = eo5(pr(t,a,a+.55));
+    const drift = Math.sin(t*1.4)*6;
+    st('s2-phone',{transform:`translateY(${(1-pin)*900 + drift}px) rotate(${(1-pin)*-12 + Math.sin(t)*1.2}deg)`});
+    // bascule page -> statut flou
+    const sw = eio(pr(t, W(6), W(6)+.35));
+    st('s2-fb',{transform:`translateX(${-sw*100}%)`});
+    st('s2-status',{transform:`translateX(${(1-sw)*100}%)`});
+    // "0 vue"
+    const vx = pr(t, W(7)-.05, W(7)+.35);
+    st('s2-views',{opacity:clamp(vx*3), transform:`scale(${vx<=0?0:back(vx)}) rotate(-4deg)`});
+    const gr = pr(t, W(7), W(10)); st('s2-screen',{filter:`grayscale(${gr}) brightness(${1-gr*.35})`});
+  }
+
+  // ===== Plan 3 =====
+  if (show('s3',t)){
+    const a = P.s3[0];
+    const tx = eo5(pr(t,a,a+.45));
+    st('s3-title',{opacity:tx, transform:`scale(${lerp(1.6,1,tx)})`, letterSpacing:`${lerp(30,-2,tx)}px`});
+    inUp('s3-sub', t, W(15)-.05, .4, 40);
+    // Brazzaville
+    const ax = pr(t, W(21)-.15, W(21)+.25);
+    st('s3-pinA',{opacity:clamp(ax*3), transform:`scale(${ax<=0?0:back(ax)})`});
+    st('s3-labA',{opacity:eo(pr(t,W(21),W(21)+.3)), transform:`translateX(${(1-eo(pr(t,W(21),W(21)+.3)))*40}px)`});
+    const ra = ((t - W(21)) % 1.2)/1.2; st('s3-ringA',{transform:`scale(${t>W(21)?lerp(.4,1.6,ra):0})`, opacity:t>W(21)?1-ra:0});
+    // ligne orange
+    const path = $('s3-path'); const L = path.getTotalLength();
+    const lx = eio(pr(t, W(21)+.1, W(23)+.2));
+    for (const p of [path, $('s3-path-glow')]){ p.style.strokeDasharray = `${L}`; p.style.strokeDashoffset = `${L*(1-lx)}`; }
+    // Pointe-Noire
+    const bx = pr(t, W(23)-.05, W(23)+.35);
+    st('s3-pinB',{opacity:clamp(bx*3), transform:`scale(${bx<=0?0:back(bx)})`});
+    st('s3-labB',{opacity:eo(pr(t,W(23)+.05,W(23)+.35)), transform:`translateX(${-(1-eo(pr(t,W(23)+.05,W(23)+.35)))*40}px)`});
+    const rb = ((t - W(23)) % 1.2)/1.2; st('s3-ringB',{transform:`scale(${t>W(23)?lerp(.4,1.6,rb):0})`, opacity:t>W(23)?1-rb:0});
+    st('s3-cg',{opacity:eo(pr(t,W(23)+.3,W(23)+.7))*.9});
+    // dérive caméra
+    const cam = pr(t, a, P.s3[1]);
+    st('s3',{transform:`scale(${1+cam*.04})`});
+  }
+
+  // ===== Plan 4 =====
+  if (show('s4',t)){
+    const a = P.s4[0], b = P.s4[1];
+    const tA = a, tB = W(32)-.15, tC = W(38)-.15; // vidéos / montages
+    const subs = [['s4a',tA,tB],['s4b',tB,tC],['s4c',tC,b]];
+    st('s4-count',{opacity:eo(pr(t,a,a+.3))});
+    const dots = document.querySelectorAll('.s4d');
+    subs.forEach(([id,s,e],i)=>{
+      dots[i].style.background = t>=s ? '#FF7A1A' : 'rgba(255,255,255,.2)';
+      const v = t>=s && t<e; $(id).style.display = v?'block':'none';
+      if (!v) return;
+      // transition de glissement à l'entrée
+      const ix = eo5(pr(t,s,s+.35));
+      st(id,{transform:`translateX(${(1-ix)*(i===0?0:420)}px)`, opacity: i===0?1:clamp(ix*2)});
+    });
+    // 4a
+    if (t < tB){
+      const tt = $('s4a-t'); const x = eo5(pr(t,tA,tA+.35)); st(tt,{opacity:x, transform:`translateX(${(1-x)*-80}px)`});
+      const ph = eo5(pr(t,tA,tA+.5)); st('s4a-phone',{transform:`translateY(${(1-ph)*600}px) rotate(${Math.sin(t*1.3)*2}deg)`});
+      st('s4a-rot',{transform:`rotateX(-22deg) rotateY(${(t-tA)*110 + 30}deg)`});
+      popIn('s4a-tag', t, tA+.6, .35, 'rotate(-3deg)');
+    }
+    // 4b
+    if (t >= tB && t < tC){
+      const s = tB;
+      const x = eo5(pr(t,s,s+.35)); st('s4b-t',{opacity:x, transform:`translateX(${(1-x)*-80}px)`});
+      st('s4b-burst',{transform:`rotate(${(t-s)*40}deg) scale(${eo(pr(t,s,s+.4))})`});
+      const pp = pr(t,s+.05,s+.5); st('s4b-prod',{transform:`translateY(${(1-back(pp))*500}px) rotate(${Math.sin((t-s)*3)*6}deg)`});
+      const k1 = pr(t,s+.25,s+.55); st('s4b-k1',{opacity:clamp(k1*3), transform:`scale(${lerp(2.2,1,eo5(k1))})`});
+      popIn('s4b-k2', t, s+.6, .4, `rotate(${-12 + Math.sin((t-s)*4)*4}deg)`);
+      inUp('s4b-k3', t, s+.85, .3, 40);
+      const z = 1 + pr(t,s,tC)*.06; st('s4b-frame',{transform:`scale(${z})`});
+      popIn('s4b-tag', t, s+.9, .3, 'rotate(-3deg)');
+    }
+    // 4c
+    if (t >= tC){
+      const s = tC;
+      const x = eo5(pr(t,s,s+.35)); st('s4c-t',{opacity:x, transform:`translateX(${(1-x)*-80}px)`});
+      const sp = eio(pr(t,s+.1,s+.55));
+      st('s4c-L',{transform:`translateX(${-(1-sp)*600}px)`});
+      st('s4c-R',{transform:`translateX(${(1-sp)*600}px)`});
+      st('s4c-split',{transform:`scaleY(${sp})`});
+      // brut : tremblement
+      st('s4c-Lin',{transform:`translate(${Math.sin(t*23)*6}px, ${Math.cos(t*19)*6}px)`});
+      // monté : zoom punch + rayons
+      const zp = 1 + .08*Math.abs(Math.sin((t-s)*Math.PI*1.5));
+      st('s4c-Rin',{transform:`scale(${zp})`});
+      st('s4c-rays',{transform:`rotate(${(t-s)*60}deg)`});
+      const sb = pr(t,s+.5,s+.8); st('s4c-sub',{opacity:clamp(sb*3), transform:`scale(${sb<=0?0:back(sb)})`});
+      popIn('s4c-speed', t, s+.9, .3);
+    }
+  }
+
+  // ===== Plan 5 =====
+  if (show('s5',t)){
+    const a = P.s5[0];
+    const x = eo5(pr(t,a,a+.4)); st('s5-t',{opacity:x, transform:`translateY(${(1-x)*60}px)`});
+    inUp('s5-sub', t, a+.25, .4, 30);
+    const p1 = eo5(pr(t,a+.05,a+.6)), p2 = eo5(pr(t,a+.2,a+.75));
+    st('s5-p1',{transform:`translateY(${(1-p1)*900}px) rotate(${-4 + Math.sin(t*1.2)*1.2}deg)`});
+    st('s5-p2',{transform:`translateY(${(1-p2)*900}px) rotate(${4 + Math.cos(t*1.2)*1.2}deg)`});
+    // caisse
+    const c = eio(pr(t, W(52)-.2, W(52)+.9)); $('s5-total').textContent = Math.round(c*87500).toLocaleString('fr-FR').replace(/ | /g,' ') + ' FCFA';
+    const k = eio(pr(t, W(53)-.1, W(53)+.8)); st('s5-st1',{width:`${80-k*45}%`}); st('s5-st2',{width:`${60-k*25}%`});
+    document.querySelectorAll('.debt').forEach((d,i)=>{ const y = eo(pr(t, a+.7+i*.15, a+1+i*.15)); st(d,{opacity:y, transform:`translateX(${(1-y)*60}px)`}); });
+    // boutique : tap + notification
+    const tapT = W(54)+.1; const tp = pr(t, tapT-.5, tapT);
+    const tx = lerp(1000, 780, eo(tp)), ty = lerp(1400, 1110, eo(tp));
+    const press = pr(t, tapT, tapT+.25);
+    st('s5-tap',{left:`${tx}px`, top:`${ty}px`, opacity: (tp>0 && press<1)? 1-press : 0, transform:`scale(${1 - Math.sin(press*Math.PI)*.3})`});
+    st('s5-btn',{transform:`scale(${1 - Math.sin(press*Math.PI)*.06})`});
+    const nt = pr(t, W(56)-.1, W(56)+.3);
+    st('s5-notif',{opacity:clamp(nt*3), transform:`translateY(${(1-back(nt))*-160}px)`});
+  }
+
+  // ===== Plan 6 =====
+  if (show('s6',t)){
+    const a = P.s6[0], b = P.s6[1];
+    const x = eo5(pr(t,a,a+.4)); st('s6-t',{opacity:x, transform:`translateY(${(1-x)*60}px)`});
+    const span = (b - a - .5) / 4;
+    const on = i => a + .35 + i*span;
+    st('s6-railfill',{transform:`scaleY(${clamp(eio(pr(t, on(0), on(3)))*.999)})`});
+    for (let i=0;i<4;i++){
+      const lit = pr(t, on(i), on(i)+.25);
+      const n = $('s6n'+i), c = n.querySelector('.s6-c'), l = $('s6l'+i);
+      const ap = eo(pr(t, a+.1+i*.08, a+.45+i*.08));
+      st(l,{opacity: .35*ap + .65*lit*ap, transform:`translateX(${(1-ap)*60 + (1-eo(lit))*0}px) scale(${1+ (lit>0&&lit<1? Math.sin(lit*Math.PI)*.06:0)})`, transformOrigin:'0 50%'});
+      st(n,{opacity:ap});
+      if (lit>0){ st(c,{background:'#FF7A1A', borderColor:'#FFB27A', color:'#0B1630', transform:`scale(${back(lit)})`}); c.textContent = '✓'; }
+      else { st(c,{background:'#13224A', borderColor:'rgba(255,255,255,.2)', color:'#8A97B8', transform:'scale(1)'}); c.textContent = String(i+1); }
+    }
+  }
+
+  // ===== Plan 7 =====
+  if (show('s7',t)){
+    const a = P.s7[0];
+    const ix = pr(t,a,a+.4); st('s7-icon',{transform:`scale(${ix<=0?0:back(ix)})`});
+    const wx = eo5(pr(t,a+.1,a+.5)); st('s7-word',{opacity:wx, transform:`translateX(${(1-wx)*-60}px)`, clipPath:`inset(0 ${(1-wx)*100}% 0 0)`});
+    inUp('s7-cities', t, a+.35, .4, 30);
+    inUp('s7-t', t, a+.15, .45, 60);
+    const cx = pr(t, W(71)-.25, W(71)+.15);
+    const pulse = t > W(73)+.4 ? 1 + Math.sin((t - W(73))*6)*.025 : 1;
+    st('s7-cta',{opacity:clamp(cx*3), transform:`translateY(${(1-eo5(cx))*200}px) scale(${pulse})`, boxShadow:`0 30px 90px rgba(0,0,0,.45), 0 0 0 ${8+ (pulse-1)*400}px rgba(255,122,26,${t>W(73)+.4?.35:0})`});
+    // saisie "DÉMO"
+    const word = 'DÉMO'; const ty = pr(t, W(72)-.05, W(72)+.45); const n = Math.round(ty*word.length);
+    $('s7-typed').textContent = word.slice(0,n);
+    $('s7-caret').style.opacity = (n<word.length || Math.floor(t*2.5)%2===0) ? 1 : 0;
+    const hx = pr(t, W(74), W(74)+.4);
+    st('s7-hand',{opacity:clamp(hx*3), transform:`translateY(${Math.sin(t*7)*14}px) rotate(-30deg)`});
+    // très léger zoom final
+    st('s7',{transform:`scale(${1 + pr(t,a,DUR)*.03})`});
+  }
+
+  // ===== Sous-titres =====
+  const cap = $('cap'); let html = '';
+  const capOn = t >= P.s3[0] && t < P.s6[0];
+  if (capOn){
+    let cur = null;
+    for (const g of groups){ const s = W(g[0]) - .05, e = (WORDS[g[g.length-1]][2] + VO) + .12; if (t>=s && t<e) cur = g; }
+    if (!cur){ // garder le dernier groupe pendant les silences courts
+      for (const g of groups){ if (W(g[0]) - .05 <= t) cur = g; }
+      if (cur && t - (WORDS[cur[cur.length-1]][2]+VO) > .45) cur = null;
+    }
+    if (cur){
+      html = cur.map(i=>{
+        const [w,s,e] = WORDS[i]; const ts = s+VO;
+        if (t < ts - .02) return `<span style="opacity:.35">${w.replace(/[,.:]$/,'').replace(/ :$/,'')}</span>`;
+        const p = pr(t, ts-.02, ts+.12); const sc = lerp(1.25,1,eo(p));
+        const isKey = KEY.has(w); const active = t>=ts && t < e+VO+.05;
+        const col = isKey ? '#FF7A1A' : (active ? '#FFFFFF' : '#E6EBF7');
+        return `<span style="transform:scale(${sc}); color:${col}">${w.replace(/[,.:]$/,'').replace(/ :$/,'')}</span>`;
+      }).join(' ');
+    }
+  }
+  cap.innerHTML = html;
+};
+
+// preview dans le navigateur (lecture en temps réel) si pas en mode rendu
+if (!location.search.includes('render')){
+  const fit = () => { const s = Math.min(innerWidth/1080, innerHeight/1920); $('stage').style.transform = `scale(${s})`; };
+  addEventListener('resize', fit); fit();
+  const t0 = performance.now(); const loop = () => { renderFrame(((performance.now()-t0)/1000) % DUR); requestAnimationFrame(loop); }; loop();
+} else { renderFrame(0); }
+</script>
+</body>
+</html>
