@@ -1,3 +1,6 @@
 .DS_Store
 node_modules/
 videos/*/out/
+videos/scalmind-tiktok-03/assets/apres/
+videos/scalmind-tiktok-03/assets/avant/
+videos/scalmind-tiktok-03/source/*.wav

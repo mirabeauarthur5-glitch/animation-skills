@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>SCALMIND CG — Avant / Après : montage danse (KS Bloom – Jérusalem)</title>
+<style>
+  :root { --navy:#0B1630; --deep:#050B1C; --orange:#FF7A1A; --cream:#F6F3EE; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { background:#000; }
+  body { font-family:"Inter Display","Inter",sans-serif; color:#fff; }
+  #stage { position:relative; width:1080px; height:1920px; overflow:hidden; background:radial-gradient(ellipse at 50% 40%, #16295A 0%, #0B1630 45%, #050B1C 100%); transform-origin:0 0; }
+  .abs { position:absolute; }
+  .blob { position:absolute; background:var(--orange); }
+  .card { position:absolute; overflow:hidden; background:#000; }
+  .card img.f { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+  .pill { position:absolute; padding:12px 26px; border-radius:999px; font-weight:800; font-size:30px; letter-spacing:1px; white-space:nowrap; }
+  #cap { position:absolute; left:30px; width:580px; text-align:center; letter-spacing:-2px; line-height:1.0; }
+  #cap .w { display:inline-block; margin:0 .12em; white-space:nowrap; transform-origin:50% 70%; }
+  #cap .s { font-weight:800; font-size:52px; color:#fff; -webkit-text-stroke:6px rgba(11,22,48,.85); paint-order:stroke fill; text-shadow:0 4px 0 rgba(0,0,0,.45), 0 0 24px rgba(0,0,0,.6); }
+  #cap .k { font-weight:900; font-size:104px; color:var(--orange); letter-spacing:-4px; -webkit-text-stroke:10px #0B1630; paint-order:stroke fill; text-shadow:0 0 24px rgba(255,122,26,.85), 0 0 70px rgba(255,122,26,.45), 0 5px 0 rgba(0,0,0,.35); }
+  #cap .line { display:block; line-height:1.02; }
+  .col { position:absolute; top:0; height:100%; overflow:hidden; }
+  .col img { position:absolute; top:0; height:100%; }
+  #grain { position:absolute; inset:0; pointer-events:none; opacity:.07; mix-blend-mode:overlay; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- formes orange organiques (fond) -->
+  <div class="blob" id="blob1" style="left:-140px; top:-120px; width:420px; height:380px; border-radius:58% 42% 63% 37% / 45% 55% 45% 55%;"></div>
+  <div class="blob" id="blob2" style="right:-160px; top:1480px; width:460px; height:420px; border-radius:40% 60% 35% 65% / 60% 40% 60% 40%;"></div>
+  <div class="blob" id="blob3" style="left:-120px; top:1640px; width:300px; height:300px; border-radius:50% 50% 60% 40% / 40% 60% 40% 60%; opacity:.9;"></div>
+
+  <!-- titre -->
+  <div class="abs" id="title" style="left:0; width:1080px; top:150px; text-align:center; font-weight:900; font-size:96px; letter-spacing:-4px;">
+    <span id="tA" style="display:inline-block; color:#AEB8D3;">Avant</span>
+    <span id="tArrow" style="display:inline-block; color:#fff; margin:0 18px;">→</span>
+    <span id="tB" style="display:inline-block; color:var(--orange); text-shadow:0 0 30px rgba(255,122,26,.6);">Après</span>
+  </div>
+  <div class="abs" id="subtitle" style="left:0; width:1080px; top:272px; text-align:center; font-weight:700; font-size:36px; color:#C9D3EE; letter-spacing:1px;">Montage danse · <span style="color:var(--orange)">SCALMIND CG</span></div>
+
+  <!-- AVANT -->
+  <div id="avantWrap" class="abs" style="left:60px; top:860px; width:300px; height:600px;">
+    <div class="pill" style="left:0; top:-10px; background:#2A3656; color:#C9D3EE; font-size:24px; padding:8px 18px;">AVANT · brut</div>
+    <div class="card" id="avant" style="left:0; top:50px; width:300px; height:533px; border-radius:26px; box-shadow:0 30px 70px rgba(0,0,0,.5);">
+      <img class="f" id="avImg">
+    </div>
+  </div>
+
+  <!-- APRÈS -->
+  <div id="apresWrap" class="abs" style="left:390px; top:380px; width:640px; height:1190px;">
+    <div class="card" id="apres" style="left:0; top:40px; width:640px; height:1138px; border-radius:34px; box-shadow:0 40px 100px rgba(0,0,0,.6), 0 0 0 3px rgba(255,122,26,.0);">
+      <div id="frameBox" class="abs" style="inset:0;"><img class="f" id="apImg"></div>
+      <div id="clones" class="abs" style="inset:0; display:none;">
+        <div class="col" style="left:0;    width:214px;"><img id="cl0" style="left:-213px; width:640px;"></div>
+        <div class="col" style="left:213px; width:214px;"><img id="cl1" style="left:-213px; width:640px;"></div>
+        <div class="col" style="left:426px; width:214px;"><img id="cl2" style="left:-213px; width:640px;"></div>
+      </div>
+      <div id="leak" class="abs" style="inset:-200px; background:radial-gradient(circle at 15% 20%, rgba(255,122,26,.55), rgba(255,122,26,0) 45%), radial-gradient(circle at 90% 85%, rgba(255,160,60,.45), rgba(255,122,26,0) 40%); mix-blend-mode:screen; opacity:0;"></div>
+      <div id="vig" class="abs" style="inset:0; background:radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%);"></div>
+      <div id="cap" style="top:840px;"></div>
+      <div id="wm" class="abs" style="right:22px; top:22px; padding:6px 14px; border-radius:10px; background:rgba(11,22,48,.65); font:800 20px Inter; letter-spacing:2px; color:#fff;">SCALMIND<span style="color:var(--orange)"> CG</span></div>
+      <div id="flash" class="abs" style="inset:0; background:#fff; opacity:0;"></div>
+    </div>
+    <div class="pill" style="left:22px; top:0; background:var(--orange); color:var(--navy); box-shadow:0 10px 30px rgba(255,122,26,.45);">APRÈS · SCALMIND</div>
+  </div>
+
+  <!-- bas : compte + crédit son -->
+  <div class="abs" id="handle" style="left:60px; top:1545px; font:800 34px Inter; color:#fff;">
+    <span style="display:inline-block; width:46px; height:46px; vertical-align:-10px; margin-right:12px; position:relative;">
+      <i style="position:absolute; left:4px;  bottom:0; width:10px; height:18px; background:#FF7A1A; border-radius:3px 3px 1px 1px;"></i>
+      <i style="position:absolute; left:18px; bottom:0; width:10px; height:28px; background:#FF7A1A; border-radius:3px 3px 1px 1px;"></i>
+      <i style="position:absolute; left:32px; bottom:0; width:10px; height:40px; background:#FF7A1A; border-radius:3px 3px 1px 1px;"></i>
+      <i style="position:absolute; left:38px; top:-8px; width:10px; height:10px; background:#fff; border-radius:50%;"></i>
+    </span>@scalmind.cg
+  </div>
+  <div class="abs" id="credit" style="left:60px; top:1600px; font:600 24px Inter; color:#8A97B8;">♪ Son : KS Bloom – Jérusalem</div>
+
+  <!-- FIN -->
+  <div id="outro" class="abs" style="inset:0; display:none;">
+    <div class="abs" id="o1" style="left:0; width:1080px; top:520px; text-align:center; font-weight:900; font-size:96px; letter-spacing:-4px;">Même vidéo.</div>
+    <div class="abs" id="o2" style="left:0; width:1080px; top:630px; text-align:center; font-weight:900; font-size:96px; letter-spacing:-4px;">Même prise.</div>
+    <div class="abs" id="o3" style="left:0; width:1080px; top:790px; text-align:center; font-weight:600; font-size:60px; color:#C9D3EE;">La différence ?</div>
+    <div class="abs" id="o4" style="left:0; width:1080px; top:870px; text-align:center; font-weight:900; font-size:170px; letter-spacing:-7px; color:var(--orange); text-shadow:0 0 34px rgba(255,122,26,.75), 0 0 90px rgba(255,122,26,.4);">Le montage.</div>
+    <div class="abs" id="oLogo" style="left:0; width:1080px; top:1150px; height:200px;">
+      <div class="abs" id="oIcon" style="left:240px; top:30px; width:150px; height:150px;">
+        <div class="abs ob" style="left:10px;  bottom:0; width:28px; height:64px;  background:var(--orange); border-radius:6px 6px 2px 2px; transform-origin:50% 100%;"></div>
+        <div class="abs ob" style="left:55px;  bottom:0; width:28px; height:102px; background:var(--orange); border-radius:6px 6px 2px 2px; transform-origin:50% 100%;"></div>
+        <div class="abs ob" style="left:100px; bottom:0; width:28px; height:146px; background:var(--orange); border-radius:6px 6px 2px 2px; transform-origin:50% 100%;"></div>
+        <div class="abs" id="oDot" style="left:128px; top:-28px; width:28px; height:28px; border-radius:50%; background:#fff;"></div>
+      </div>
+      <div class="abs" id="oWord" style="left:415px; top:58px; font-weight:900; font-size:104px; letter-spacing:-4px; white-space:nowrap;">SCALMIND<span style="color:var(--orange); font-size:.45em; letter-spacing:0; vertical-align:.95em; margin-left:8px;">CG</span></div>
+    </div>
+    <div class="abs" id="oCta" style="left:0; width:1080px; top:1390px; text-align:center;">
+      <span style="display:inline-block; padding:24px 46px; border-radius:999px; background:var(--orange); color:var(--navy); font:900 50px Inter; box-shadow:0 0 60px rgba(255,122,26,.5);">Tu filmes ? Commente « MONTAGE »</span>
+    </div>
+  </div>
+
+  <canvas id="grain" width="540" height="960" style="width:1080px; height:1920px;"></canvas>
+</div>
+
+<script>
+const FPS = 30, DUR = 28.5, CLIP = 22.27, NF = 669;
+// temps des temps forts (s, relatifs au début de l'extrait)
+const BEATS = [0,0.37,0.74,1.11,1.48,1.86,2.23,2.57,2.95,3.32,3.69,4.04,4.41,4.78,5.15,5.52,5.9,6.27,6.64,6.99,7.36,7.73,8.1,8.47,8.84,9.22,9.56,9.94,10.31,10.68,11.1,11.51,11.96,12.33,12.7,13.07,13.44,13.81,14.18,14.56,14.9,15.28,15.65,16.02,16.39,16.74,17.11,17.48,17.85,18.2,18.57,18.94,19.32,19.69,20.06,20.43,20.78,21.15,21.52,21.89,22.27];
+const BARS = BEATS.filter((_,i)=>i%4===0);
+// paroles (KS Bloom – Jérusalem), calées mot par mot ; k = mot fort
+const LINES = [
+  {end:2.72, w:[["Ahh,",.37],["Jérusalem,",.53,1],["Jérusalem",1.63,1]]},
+  {end:4.62, w:[["L'envoie",2.79],["pas",3.65],["pour",3.85],["m'attaquer",4.03]]},
+  {end:5.9,  w:[["Il",4.67],["faut",4.79],["venir",4.97],["toi-même",5.27,1]]},
+  {end:7.4,  w:[["La",5.93],["moisson",6.33,1],["à",6.53],["peu",6.77],["d'ouvrier",6.95]]},
+  {end:8.8,  w:[["Mais",7.43],["on",7.71],["est",7.91],["full",8.09,1],["quand",8.27],["même",8.47]]},
+  {end:10.16,w:[["Si",8.85],["chacun",9.17],["joue",9.41],["son",9.69],["rôle",9.89,1]]},
+  {end:11.55,w:[["On",10.19],["ira",10.29],["tous",10.47],["à",10.69],["Jérusalem",10.83,1]]},
+  {end:13.9, w:[["Que",11.59],["Dieu",11.95,1],["nous",12.21],["bénisse,",12.41],["Amen",12.85,1]]},
+  {end:16.5, w:[["Dieu",14.95,1],["nous",15.19],["bénisse,",15.37],["amen",15.79,1]]},
+];
+const HITS = [.53, 1.63, 5.27, 8.09, 9.89, 10.83, 12.85, 15.79]; // flash + secousse
+const BIG = [10.83, 12.85, 15.79];                                // gros punch
+
+const $ = id => document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), pr=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3), eo5=x=>1-Math.pow(1-x,5), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+const elastic=x=>x<=0?0:x>=1?1:Math.pow(2,-10*x)*Math.sin((x*10-.75)*(2*Math.PI)/3)+1;
+const lerp=(a,b,x)=>a+(b-a)*x;
+function st(el,o){ el=typeof el==='string'?$(el):el; for(const k in o) el.style[k]=o[k]; }
+const fname = (dir,n) => `assets/${dir}/${String(clamp(n,1,NF)).padStart(4,'0')}.jpg`;
+
+// cadrages par mesure (échelle, origine x %, origine y %)
+const FRAMES = [[1.0,50,45],[1.32,50,28],[1.24,22,40],[1.24,78,40],[1.12,50,40],[1.4,50,25],[1.2,30,35],[1.2,70,35]];
+function framing(c){
+  let i = 0; for (let k=0;k<BARS.length;k++) if (c>=BARS[k]) i=k;
+  let f = FRAMES[i % FRAMES.length];
+  // fin d'extrait : changement à chaque temps (effet stroboscopique)
+  if (c >= 18.94){ let b=0; for (let k=0;k<BEATS.length;k++) if (c>=BEATS[k]) b=k; f = [[1.3,50,28],[1.25,25,40],[1.25,75,40],[1.05,50,45]][b%4]; }
+  let s = f[0], ox=f[1], oy=f[2];
+  // pulsation sur chaque temps
+  let pulse = 0; for (const b of BEATS){ const d=c-b; if (d>=0 && d<.3) pulse=Math.max(pulse, Math.exp(-d*12)); }
+  s *= 1 + .035*pulse;
+  // gros punch
+  for (const h of BIG){ const d=c-h; if (d>=0 && d<.6) s *= 1 + .22*Math.exp(-d*5); }
+  return [s,ox,oy];
+}
+function hitAmt(c, list, dur){ let a=0; for (const h of list){ const d=c-h; if (d>=0 && d<dur) a=Math.max(a,1-d/dur); } return a; }
+
+// sous-titres
+function captions(c){
+  const cap = $('cap'); let line=null;
+  for (const L of LINES){ if (c >= L.w[0][1]-.05 && c < L.end) line=L; }
+  if (!line){ cap.innerHTML=''; return; }
+  // ligne 1 : petits mots ; ligne 2 : mot fort (style des références)
+  let small = [], key = [];
+  cap.innerHTML = '';
+  const S=cap, K=cap;
+  line.w.forEach(([w,ts,k])=>{
+    const el = document.createElement('span'); el.className='w '+(k?'k':'s'); el.textContent=w.replace(/,$/,'');
+    const x = pr(c, ts-.03, ts+(k?.28:.15));
+    if (k){ st(el,{opacity:clamp(x*2.5), transform:`scale(${x<=0?0:lerp(1.7,1,eo5(x))})`, filter:`blur(${(1-x)*10}px)`}); K.appendChild(el); }
+    else { st(el,{opacity: c<ts-.03?0:clamp(x*2), transform:`translateY(${(1-eo(x))*26}px)`}); S.appendChild(el); }
+  });
+  // sortie
+  const out = pr(c, line.end-.12, line.end); if (out>0) st(cap,{opacity:1-out}); else st(cap,{opacity:1});
+}
+
+// grain
+const gctx=$('grain').getContext('2d'), gimg=gctx.createImageData(540,960);
+function grain(seed){ let x=seed*7919+13; const d=gimg.data; for(let i=0;i<d.length;i+=4){ x=(x*1103515245+12345)&0x7fffffff; const v=(x>>16)&255; d[i]=d[i+1]=d[i+2]=v; d[i+3]=255; } gctx.putImageData(gimg,0,0); }
+
+async function setSrc(img, src){ if (img.getAttribute('src')===src) return; img.src=src; try{ await img.decode(); }catch(e){} }
+
+window.renderFrame = async function(t){
+  const c = Math.min(t, CLIP - 1/FPS); const n = Math.floor(c*FPS)+1;
+  const loads = [setSrc($('avImg'), fname('avant',n)), setSrc($('apImg'), fname('apres',n))];
+
+  // fond
+  st('blob1',{transform:`translate(${Math.sin(t*.7)*30}px,${Math.cos(t*.5)*30}px) rotate(${t*12}deg)`});
+  st('blob2',{transform:`translate(${Math.cos(t*.6)*30}px,${Math.sin(t*.4)*30}px) rotate(${-t*10}deg)`});
+  st('blob3',{transform:`translate(${Math.sin(t*.9)*20}px,0) rotate(${t*15}deg)`});
+  grain(Math.floor(t*FPS)%6+1);
+
+  // intro (0 – 0,6 s)
+  const ti = eo5(pr(t,0,.45)), tb = eo5(pr(t,.12,.55)), tc = eo5(pr(t,.2,.6));
+  st('tA',{opacity:ti, transform:`translateY(${(1-ti)*-60}px)`});
+  st('tArrow',{opacity:tb, transform:`translateX(${(1-tb)*-40}px)`});
+  st('tB',{opacity:tc, transform:`scale(${lerp(1.6,1,tc)})`, filter:`blur(${(1-tc)*8}px)`});
+  st('subtitle',{opacity:eo(pr(t,.35,.7))});
+  const ia = eo5(pr(t,0,.5)), ib = eo5(pr(t,.08,.6));
+  // sortie (fin de l'extrait)
+  const oa = eio(pr(t, CLIP, CLIP+.45));
+  st('avantWrap',{transform:`translateX(${(1-ia)*-500 - oa*600}px) rotate(${(1-ia)*-8 - oa*10}deg)`});
+  st('apresWrap',{transform:`translateY(${(1-ib)*1300 + oa*1500}px) rotate(${(1-ib)*6 + oa*6}deg)`, display: t>CLIP+.45?'none':'block'});
+  $('avantWrap').style.display = t>CLIP+.45?'none':'block';
+  const hdr = 1 - eio(pr(t, CLIP, CLIP+.35));
+  st('title',{opacity:hdr}); if (t>CLIP) st('subtitle',{opacity:hdr});
+  st('handle',{opacity:eo(pr(t,.4,.8))}); st('credit',{opacity:eo(pr(t,.5,.9))*.9});
+
+  if (t < CLIP + .5){
+    // montage APRÈS
+    const [s,ox,oy] = framing(c);
+    const sh = hitAmt(c,HITS,.22);
+    const jx = Math.sin(t*93)*18*sh, jy = Math.cos(t*71)*18*sh;
+    st('apImg',{transformOrigin:`${ox}% ${oy}%`, transform:`translate(${jx}px,${jy}px) scale(${s})`, filter:`blur(${sh*2.5}px) saturate(${1+sh*.4})`});
+    st('flash',{opacity: hitAmt(c,HITS,.12)*.55 + hitAmt(c,BARS.slice(12),.08)*.25});
+    let barP = 0; for (const b of BARS){ const d=c-b; if (d>=0&&d<.6) barP=Math.max(barP,1-d/.6); }
+    st('leak',{opacity:.25 + barP*.45, transform:`rotate(${t*20}deg)`});
+    // effet « clones » (16,6 – 18,9 s)
+    const clOn = c>=16.74 && c<18.94;
+    $('clones').style.display = clOn?'block':'none'; $('frameBox').style.display = clOn?'none':'block';
+    if (clOn){
+      const delays=[8,0,8]; const app=[16.74,17.11,17.48];
+      ['cl0','cl1','cl2'].forEach((id,i)=>{ loads.push(setSrc($(id), fname('apres', n-delays[i]))); const a=pr(c,app[i],app[i]+.15);
+        const pz = 1 + .05*Math.exp(-Math.max(0,c-app[i])*8);
+        st($(id).parentNode,{opacity:i===1?1:a, transform:`translateY(${(1-eo5(a))*(i===0?-300:300)}px)`});
+        st(id,{transform:`scale(${1.15*pz})`, transformOrigin:'50% 35%', filter: i===1?'none':'brightness(.85) saturate(1.2)'});
+      });
+    }
+    captions(c);
+    st('wm',{opacity: c>18.9 ? 1 : .0 + eo(pr(c,.6,1))*.9});
+  }
+
+  // FIN
+  const O = t >= CLIP + .3; $('outro').style.display = O?'block':'none';
+  if (O){
+    const o0 = CLIP + .35;
+    const w = (id,ts,d=.35,dist=50)=>{ const x=eo5(pr(t,ts,ts+d)); st(id,{opacity:x, transform:`translateY(${(1-x)*dist}px)`}); };
+    w('o1',o0); w('o2',o0+.45); w('o3',o0+1.1,.35,30);
+    const k=pr(t,o0+1.55,o0+1.9); st('o4',{opacity:clamp(k*2.5), transform:`scale(${k<=0?0:lerp(1.6,1,eo5(k))})`, filter:`blur(${(1-k)*12}px)`});
+    // remontée du texte pour laisser place au logo
+    const up = eio(pr(t,o0+2.6,o0+3.1)); ['o1','o2','o3','o4'].forEach(id=>{ $(id).style.marginTop = `${-up*220}px`; });
+    const L0 = o0+2.8;
+    document.querySelectorAll('.ob').forEach((el,i)=>{ const x=pr(t,L0+i*.08,L0+.3+i*.08); st(el,{transform:`scaleY(${x<=0?0:back(x)})`}); });
+    st('oDot',{transform:`scale(${elastic(pr(t,L0+.3,L0+.65))})`});
+    const ww = eo5(pr(t,L0+.3,L0+.7)); st('oWord',{opacity:ww, clipPath:`inset(0 ${(1-ww)*100}% 0 0)`});
+    const cta = pr(t,L0+.8,L0+1.2); st('oCta',{opacity:clamp(cta*3), transform:`scale(${(cta<=0?0:back(cta)) * (t>L0+1.4?1+Math.sin((t-L0)*6)*.025:1)})`});
+    st('outro',{transform:`scale(${1+pr(t,o0,DUR)*.03})`});
+  }
+  await Promise.all(loads);
+};
+
+if (!location.search.includes('render')){
+  const fit=()=>{ const s=Math.min(innerWidth/1080,innerHeight/1920); $('stage').style.transform=`scale(${s})`; }; addEventListener('resize',fit); fit();
+  let busy=false; const t0=performance.now(); const loop=async()=>{ if(!busy){ busy=true; await renderFrame(((performance.now()-t0)/1000)%DUR); busy=false; } requestAnimationFrame(loop); }; loop();
+}
+</script>
+</body>
+</html>
