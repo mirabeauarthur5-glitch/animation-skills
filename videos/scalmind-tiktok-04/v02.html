@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>SCALMIND CG — Offre de Noël 2026 · v02 (typo cinétique)</title>
+<style>
+  :root { --navy:#0B1630; --deep:#050B1C; --orange:#FF7A1A; --cream:#F6F3EE; --ink:#0B1630; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { background:#000; }
+  body { font-family:"Inter Display","Inter",sans-serif; }
+  #stage { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--cream); transform-origin:0 0; }
+  .abs { position:absolute; }
+  .scene { position:absolute; inset:0; display:none; overflow:hidden; }
+  .light { background:var(--cream); color:var(--ink); }
+  .dark { background:radial-gradient(ellipse at 50% 42%, #13224A 0%, #0B1630 38%, #050B1C 100%); color:#fff; }
+  .emoji { font-family:"Noto Color Emoji"; line-height:1; }
+  /* typo cinétique (identique à la vidéo 01 v2) */
+  .kt { position:absolute; left:0; width:1080px; text-align:center; letter-spacing:-3px; z-index:20; }
+  .kt .w { display:inline-block; white-space:nowrap; margin:0 .11em; transform-origin:50% 70%; }
+  .kt .s { font-weight:600; font-size:76px; }
+  .kt .k { font-weight:900; font-size:150px; color:var(--orange); letter-spacing:-6px; }
+  .dark .kt .k { text-shadow:0 0 30px rgba(255,122,26,.75), 0 0 80px rgba(255,122,26,.45); }
+  .dark .kt .s { color:#E9EDF7; }
+  .kt .line { display:block; line-height:1.0; }
+  /* décor éditorial */
+  .barcode { position:absolute; top:150px; right:110px; height:64px; display:flex; gap:4px; align-items:stretch; z-index:40; }
+  .barcode i { display:block; background:currentColor; }
+  .brandmark { position:absolute; left:0; width:1080px; bottom:250px; text-align:center; font:800 26px Inter; letter-spacing:6px; opacity:.55; z-index:40; }
+  .gridpatch { position:absolute; background-image:linear-gradient(rgba(11,22,48,.09) 2px,transparent 2px),linear-gradient(90deg,rgba(11,22,48,.09) 2px,transparent 2px); background-size:56px 56px; }
+  .arc { position:absolute; border-radius:50%; border:90px solid #D5D1CA; }
+  .phone { position:absolute; width:460px; height:940px; border-radius:68px; background:#05091A; box-shadow:0 0 0 3px #2A3A66, 0 50px 120px rgba(11,22,48,.45); padding:18px; }
+  .phone .screen { position:relative; width:100%; height:100%; border-radius:52px; overflow:hidden; background:#fff; }
+  .phone .notch { position:absolute; top:30px; left:50%; width:120px; height:30px; margin-left:-60px; border-radius:20px; background:#05091A; z-index:5; }
+  .photo { position:absolute; border-radius:40px; overflow:hidden; box-shadow:0 50px 90px rgba(11,22,48,.30), 0 10px 24px rgba(11,22,48,.18); background-size:cover; background-position:center; }
+  .photo > img.ph { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+  .pill { position:absolute; white-space:nowrap; padding:16px 32px; border-radius:999px; font:800 32px Inter; letter-spacing:1px; }
+  .tag { position:absolute; padding:12px 22px; border-radius:12px; background:var(--navy); color:var(--orange); font:800 28px Inter; letter-spacing:2px; white-space:nowrap; }
+  .tile { position:absolute; width:150px; height:150px; margin:-75px 0 0 -75px; border-radius:38px; background:#fff; box-shadow:0 20px 50px rgba(0,0,0,.35), inset 0 -6px 0 rgba(11,22,48,.06); display:flex; align-items:center; justify-content:center; }
+  .tile img { width:84px; height:84px; }
+  .hex { position:absolute; width:150px; height:170px; margin:-85px 0 0 -75px; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); background:linear-gradient(160deg,#1E3266,#0E1A3A); display:flex; align-items:center; justify-content:center; }
+  .hexo { position:absolute; width:162px; height:184px; margin:-92px 0 0 -81px; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); background:linear-gradient(160deg,#FF9A4A,#B84A00); }
+  #wipe { position:absolute; left:540px; top:960px; width:0; height:0; z-index:60; }
+  #wipe div { position:absolute; left:-1200px; top:-1200px; width:2400px; height:2400px; border-radius:50%; }
+  #snow { position:absolute; inset:0; pointer-events:none; z-index:45; }
+  #grain { position:absolute; inset:0; pointer-events:none; opacity:.06; mix-blend-mode:multiply; z-index:70; }
+  #flash { position:absolute; inset:0; background:#fff; opacity:0; z-index:65; pointer-events:none; }
+  /* site démo (restaurant fictif) */
+  .site { position:absolute; left:0; top:0; width:1000px; height:625px; overflow:hidden; background:#FBF6EC; transform-origin:0 0; font-family:Inter; }
+  .site .scroll { position:absolute; left:0; top:0; width:1000px; }
+  .ink-g { color:#12352B; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 · L : Ton entreprise mérite… (photo + recherche) -->
+  <div class="scene light" id="c1">
+    <div class="gridpatch" style="left:120px; top:780px; width:840px; height:760px;"></div>
+    <div class="photo" id="c1-photo" style="left:90px; top:840px; width:900px; height:600px;"><img class="ph" src="assets/photos/client-telephone.jpg"></div>
+    <div class="abs" id="c1-ring" style="left:540px; top:1080px;"><div class="abs" style="left:-150px; top:-150px; width:300px; height:300px; border-radius:50%; border:6px solid var(--orange);"></div></div>
+    <svg class="abs" width="1080" height="1920" style="left:0; top:0; z-index:5;"><path id="c1-line" d="M540 1235 L540 1372" stroke="#FF7A1A" stroke-width="6" stroke-dasharray="4 14" stroke-linecap="round" fill="none"/></svg>
+    <div class="abs" id="c1-search" style="left:130px; top:1372px; width:820px; height:124px; border-radius:62px; background:#fff; box-shadow:0 30px 70px rgba(11,22,48,.28); z-index:6;">
+      <img src="assets/logos/google-g.svg" class="abs" style="left:34px; top:30px; width:64px; height:64px;">
+      <div class="abs" style="left:126px; top:31px; font:600 50px Inter; color:#1F1F1F; white-space:nowrap; letter-spacing:-1px;"><span id="c1-typed"></span><span id="c1-caret" style="color:var(--orange); font-weight:400;">|</span></div>
+      <svg class="abs" style="right:38px; top:34px;" width="56" height="56" viewBox="0 0 56 56"><circle cx="24" cy="24" r="15" fill="none" stroke="#0B1630" stroke-width="6"/><line x1="35" y1="35" x2="49" y2="49" stroke="#0B1630" stroke-width="7" stroke-linecap="round"/></svg>
+    </div>
+    <div class="kt" id="c1-kt" style="top:360px;"></div>
+  </div>
+
+  <!-- 2 · D : …une présence digitale (logos en orbite) -->
+  <div class="scene dark" id="c2">
+    <svg class="abs" id="c2-svg" width="1080" height="1920" style="left:0; top:0;">
+      <ellipse id="c2-orbit" cx="540" cy="1240" rx="390" ry="170" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="3" stroke-dasharray="6 12"/>
+      <g id="c2-links"></g>
+    </svg>
+    <div class="abs" id="c2-core" style="left:540px; top:1240px; z-index:50;">
+      <div class="abs" style="left:-100px; top:-100px; width:200px; height:200px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #FFB27A, #FF7A1A 50%, #B84A00); box-shadow:0 0 80px rgba(255,122,26,.7);"></div>
+      <svg class="abs" style="left:-52px; top:-56px;" width="104" height="104" viewBox="0 0 64 64"><path d="M10 27h44v27H10z" fill="#fff"/><path d="M7 14h50l-4 13H11z" fill="#0B1630"/><path d="M15 14l-2 13M25 14l-1 13M39 14l1 13M49 14l2 13" stroke="#FF7A1A" stroke-width="3"/><path d="M27 54V40h10v14" fill="#FF7A1A"/></svg>
+    </div>
+    <div id="c2-tiles"></div>
+    <div class="kt" id="c2-kt" style="top:520px;"></div>
+  </div>
+
+  <!-- 3 · L : Un site pro (photo d'ordinateur + site démo incrusté) -->
+  <div class="scene light" id="c3">
+    <div class="arc" id="c3-arc" style="left:-780px; top:500px; width:1400px; height:1400px;"></div>
+    <div class="photo" id="c3-photo" style="left:60px; top:840px; width:960px; height:640px;">
+      <img class="ph" src="assets/photos/ordinateur-portable.jpg">
+      <div class="site" id="c3-site" style="filter:contrast(.93) saturate(.95) brightness(1.03);">
+        <div class="scroll" id="c3-scroll"></div>
+        <div class="scroll" id="c3-scroll2" style="filter:blur(2.4px); -webkit-mask-image:linear-gradient(90deg, transparent 40%, #000 88%);"></div>
+        <div class="abs" style="inset:0; background:radial-gradient(ellipse at 95% 0%, rgba(255,246,225,.85) 0%, rgba(255,246,225,.35) 25%, rgba(255,255,255,0) 55%); mix-blend-mode:screen;"></div>
+        <div class="abs" style="inset:0; box-shadow:inset 0 0 0 3px rgba(10,14,20,.55), inset 0 0 24px rgba(10,14,20,.35);"></div>
+      </div>
+    </div>
+    <svg class="abs" width="1080" height="1920" style="left:0; top:0; z-index:8;"><path id="c3-line" d="M300 790 C 380 820, 450 880, 492 930" stroke="#FF7A1A" stroke-width="6" fill="none" stroke-linecap="round"/><circle id="c3-dot" cx="496" cy="936" r="12" fill="#FF7A1A"/></svg>
+    <div class="pill" id="c3-chip" style="left:70px; top:730px; background:var(--navy); color:#fff; z-index:9;">Tout sur <span style="color:var(--orange)">1 page</span></div>
+    <div class="tag" id="c3-tag" style="left:700px; top:1420px; z-index:9;">SITE DÉMO</div>
+    <div class="kt" id="c3-kt" style="top:400px;"></div>
+  </div>
+
+  <!-- 4 · L : une image de marque plus forte (vue éclatée du site) -->
+  <div class="scene light" id="c4">
+    <div class="gridpatch" style="left:90px; top:760px; width:900px; height:820px;"></div>
+    <div class="abs" id="c4-persp" style="left:540px; top:1170px; perspective:2200px;">
+      <div class="abs" id="c4-grp" style="transform-style:preserve-3d;">
+        <div class="abs c4l" style="left:-300px; top:-400px; width:600px; height:800px; border-radius:26px; background:#FBF6EC; box-shadow:0 30px 60px rgba(11,22,48,.25);">
+          <div class="abs" style="left:40px; top:560px; width:330px; height:22px; border-radius:11px; background:#E4DCCB;"></div>
+          <div class="abs" style="left:40px; top:600px; width:240px; height:22px; border-radius:11px; background:#E4DCCB;"></div>
+          <div class="abs" style="left:40px; top:660px; width:160px; height:100px; border-radius:16px; background:#EFE6D3;"></div>
+          <div class="abs" style="left:220px; top:660px; width:160px; height:100px; border-radius:16px; background:#EFE6D3;"></div>
+          <div class="abs" style="left:400px; top:660px; width:160px; height:100px; border-radius:16px; background:#EFE6D3;"></div>
+        </div>
+        <div class="abs c4l" style="left:-300px; top:-300px; width:600px; height:400px; border-radius:26px; overflow:hidden; box-shadow:0 30px 60px rgba(11,22,48,.3);"><img src="assets/plat.jpg" style="width:100%; height:100%; object-fit:cover;"><div class="abs" style="inset:0; background:linear-gradient(0deg, rgba(18,53,43,.75), rgba(18,53,43,0) 60%);"></div><div class="abs" style="left:36px; bottom:30px; font:900 54px Inter; color:#fff; letter-spacing:-1px;">Saveurs du fleuve</div></div>
+        <div class="abs c4l" style="left:-300px; top:-400px; width:600px; height:96px; border-radius:26px; background:#12352B; box-shadow:0 30px 60px rgba(11,22,48,.3);"><div class="abs" style="left:34px; top:26px; font:900 40px Inter; color:#E2A93B; letter-spacing:5px;">LE FLEUVE</div><div class="abs" style="right:34px; top:40px; width:120px; height:14px; border-radius:7px; background:rgba(255,255,255,.35);"></div></div>
+        <div class="abs c4l" style="left:-300px; top:140px; width:600px; height:110px;">
+          <div class="abs" style="left:40px; top:10px; width:300px; height:90px; border-radius:45px; background:#E2A93B; font:800 32px Inter; color:#12352B; text-align:center; line-height:90px; box-shadow:0 20px 40px rgba(11,22,48,.3);">Réserver</div>
+          <div class="abs" style="left:380px; top:20px; width:70px; height:70px; border-radius:50%; background:#12352B; box-shadow:0 16px 30px rgba(11,22,48,.3);"></div>
+          <div class="abs" style="left:465px; top:20px; width:70px; height:70px; border-radius:50%; background:#E2A93B; box-shadow:0 16px 30px rgba(11,22,48,.3);"></div>
+        </div>
+      </div>
+    </div>
+    <div id="c4-labels"></div>
+    <div class="kt" id="c4-kt" style="top:330px;"></div>
+  </div>
+
+  <!-- 5 · D : Avec l'assistant IA -->
+  <div class="scene dark" id="c5">
+    <div class="abs" id="c5-orb" style="left:540px; top:1240px;">
+      <div class="abs" id="c5-halo" style="left:-330px; top:-330px; width:660px; height:660px; border-radius:50%; background:radial-gradient(circle, rgba(255,122,26,.35), rgba(255,122,26,0) 65%);"></div>
+      <svg class="abs" id="c5-ring1" style="left:-250px; top:-250px;" width="500" height="500"><circle cx="250" cy="250" r="236" fill="none" stroke="#FF7A1A" stroke-width="4" stroke-dasharray="40 22" opacity=".8"/></svg>
+      <svg class="abs" id="c5-ring2" style="left:-205px; top:-205px;" width="410" height="410"><circle cx="205" cy="205" r="196" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 14" opacity=".6"/></svg>
+      <div class="abs" id="c5-ball" style="left:-150px; top:-150px; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle at 34% 28%, #FFE2C8 0%, #FF9A4A 22%, #FF7A1A 48%, #9E3A00 100%); box-shadow:0 0 90px rgba(255,122,26,.8), inset -20px -30px 60px rgba(80,20,0,.5);">
+        <svg class="abs" style="left:70px; top:66px;" width="160" height="160" viewBox="0 0 100 100"><path d="M50 8 C53 34 66 47 92 50 C66 53 53 66 50 92 C47 66 34 53 8 50 C34 47 47 34 50 8z" fill="#fff"/><path d="M80 12 C81 20 84 23 92 24 C84 25 81 28 80 36 C79 28 76 25 68 24 C76 23 79 20 80 12z" fill="#fff" opacity=".85"/></svg>
+      </div>
+    </div>
+    <div id="c5-hexes"></div>
+    <div class="kt" id="c5-kt" style="top:380px;"></div>
+  </div>
+
+  <!-- 6 · L : tes clients ont une réponse (démo du chat) -->
+  <div class="scene light" id="c6">
+    <div class="arc" id="c6-arc" style="left:480px; top:860px; width:1300px; height:1300px;"></div>
+    <div class="phone" id="c6-phone" style="left:310px; top:880px;">
+      <div class="notch"></div>
+      <div class="screen" style="background:#F4F1EA;">
+        <div class="abs" style="left:0; top:0; width:100%; height:150px; background:#12352B;"></div>
+        <div class="abs" style="left:28px; top:70px; width:62px; height:62px; border-radius:50%; background:#E2A93B; font:900 26px Inter; color:#12352B; text-align:center; line-height:62px;">LF</div>
+        <div class="abs" style="left:106px; top:70px; font:800 28px Inter; color:#fff;">Le Fleuve</div>
+        <div class="abs" style="left:106px; top:106px; font:600 21px Inter; color:#C8D6CF;"><span style="display:inline-block; width:12px; height:12px; border-radius:50%; background:var(--orange); margin-right:8px;"></span>Assistant IA</div>
+        <div class="abs" id="c6-q" style="right:22px; top:184px; max-width:330px; padding:18px 22px; border-radius:26px 26px 6px 26px; background:var(--navy); color:#fff; font:600 27px Inter; line-height:1.25;">Vous êtes ouverts dimanche ?</div>
+        <div class="abs" id="c6-dots" style="left:22px; top:320px; padding:20px 24px; border-radius:26px 26px 26px 6px; background:#fff; display:flex; gap:9px;"><i class="c6d" style="width:14px; height:14px; border-radius:50%; background:#9AA3B5; display:block;"></i><i class="c6d" style="width:14px; height:14px; border-radius:50%; background:#9AA3B5; display:block;"></i><i class="c6d" style="width:14px; height:14px; border-radius:50%; background:#9AA3B5; display:block;"></i></div>
+        <div class="abs" id="c6-a" style="left:22px; top:320px; width:350px; padding:18px 22px; border-radius:26px 26px 26px 6px; background:#fff; color:#12352B; font:600 27px Inter; line-height:1.28; box-shadow:0 8px 20px rgba(11,22,48,.08);">Oui&nbsp;! De 10&nbsp;h à 22&nbsp;h <span class="emoji" style="font-size:26px;">🙂</span> Je vous réserve une table&nbsp;?</div>
+        <div class="abs" id="c6-chips" style="left:22px; top:510px; display:flex; gap:12px;"><span style="padding:12px 20px; border-radius:30px; border:3px solid var(--orange); color:#B84A00; font:800 22px Inter;">Réserver</span><span style="padding:12px 20px; border-radius:30px; border:3px solid var(--orange); color:#B84A00; font:800 22px Inter;">Voir la carte</span></div>
+        <div class="abs" style="left:18px; right:18px; bottom:28px; height:74px; border-radius:37px; background:#fff; font:600 24px Inter; color:#A0A6B2; padding:22px 28px;">Écris ton message…</div>
+      </div>
+    </div>
+    <svg class="abs" width="1080" height="1920" style="left:0; top:0; z-index:9;"><path id="c6-ell" d="M520 1176 C 760 1170, 790 1240, 760 1330 C 730 1420, 420 1420, 352 1360 C 290 1300, 330 1190, 560 1172" fill="none" stroke="#FF7A1A" stroke-width="8" stroke-linecap="round"/></svg>
+    <div class="tag" id="c6-tag" style="left:640px; top:990px; z-index:9;">ASSISTANT IA · DÉMO</div>
+    <div class="kt" id="c6-kt" style="top:330px;"></div>
+  </div>
+
+  <!-- 7 · D : Spécial Noël -->
+  <div class="scene dark" id="c7">
+    <div class="abs" id="c7-bg" style="left:-60px; top:-60px; width:1200px; height:2040px; background:url(assets/photos/bokeh-nuit.jpg) center/cover; filter:blur(3px) brightness(.95);"></div>
+    <div class="abs" style="inset:0; background:radial-gradient(ellipse at 50% 50%, rgba(11,22,48,.15) 0%, rgba(11,22,48,.55) 60%, rgba(5,11,28,.9) 100%);"></div>
+    <div class="abs" id="c7-o1" style="left:250px; top:0;"><div class="abs" style="left:-2px; top:0; width:4px; height:360px; background:rgba(255,255,255,.55);"></div><div class="abs" style="left:-20px; top:350px; width:40px; height:30px; border-radius:6px; background:linear-gradient(90deg,#B9B9B9,#F3F3F3,#9A9A9A);"></div><div class="abs" style="left:-75px; top:372px; width:150px; height:150px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #FFD9B8, #FF7A1A 45%, #8A3300); box-shadow:0 0 60px rgba(255,122,26,.6);"></div></div>
+    <div class="abs" id="c7-o2" style="left:740px; top:0;"><div class="abs" style="left:-2px; top:0; width:4px; height:230px; background:rgba(255,255,255,.55);"></div><div class="abs" style="left:-16px; top:222px; width:32px; height:24px; border-radius:5px; background:linear-gradient(90deg,#B9B9B9,#F3F3F3,#9A9A9A);"></div><div class="abs" style="left:-55px; top:240px; width:110px; height:110px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #FFFFFF, #DDE3F0 45%, #7D88A6); box-shadow:0 0 50px rgba(255,255,255,.4);"></div></div>
+    <div class="kt" id="c7-kt" style="top:820px;"></div>
+  </div>
+
+  <!-- 8 · L : site One Page + assistant IA (cadeau) -->
+  <div class="scene light" id="c8">
+    <img class="abs" id="c8-deco" src="assets/photos/cadeau-sapin.jpg" style="left:40px; top:-330px; width:1120px; mix-blend-mode:multiply; filter:brightness(1.07) contrast(1.06);">
+    <div class="abs" id="c8-rays" style="left:540px; top:1180px;"><div class="abs" style="left:-500px; top:-500px; width:1000px; height:1000px; border-radius:50%; background:repeating-conic-gradient(from 0deg, rgba(255,122,26,.20) 0deg 9deg, rgba(255,122,26,0) 9deg 24deg); -webkit-mask-image:radial-gradient(circle, #000 20%, transparent 70%);"></div></div>
+    <div class="abs" id="c8-box" style="left:540px; top:1180px;">
+      <div class="abs" style="left:-190px; top:0; width:380px; height:300px; border-radius:18px; background:linear-gradient(180deg,#FF8A33,#E2610A); box-shadow:0 40px 70px rgba(11,22,48,.3);"></div>
+      <div class="abs" style="left:-24px; top:0; width:48px; height:300px; background:#F6F3EE;"></div>
+      <div class="abs" id="c8-lid" style="left:-210px; top:-86px; width:420px; height:96px;">
+        <div class="abs" style="left:0; top:0; width:420px; height:96px; border-radius:16px; background:linear-gradient(180deg,#FF9A4A,#F0700F); box-shadow:0 16px 30px rgba(11,22,48,.25);"></div>
+        <div class="abs" style="left:186px; top:0; width:48px; height:96px; background:#fff;"></div>
+        <div class="abs" style="left:120px; top:-70px; width:90px; height:80px; border-radius:50% 50% 10% 50%; border:16px solid #fff; transform:rotate(-20deg);"></div>
+        <div class="abs" style="left:210px; top:-70px; width:90px; height:80px; border-radius:50% 50% 50% 10%; border:16px solid #fff; transform:rotate(20deg);"></div>
+      </div>
+    </div>
+    <div class="pill" id="c8-p1" style="left:540px; top:1040px; background:var(--navy); color:#fff; font-size:40px; padding:22px 40px;">Site One Page <span style="color:var(--orange)">professionnel</span></div>
+    <div class="abs" id="c8-plus" style="left:540px; top:1100px; width:84px; height:84px; margin:-42px 0 0 -42px; border-radius:50%; background:var(--orange); color:#fff; font:900 64px Inter; text-align:center; line-height:80px; box-shadow:0 10px 30px rgba(255,122,26,.5); z-index:3;">+</div>
+    <div class="pill" id="c8-p2" style="left:540px; top:1040px; background:#fff; color:var(--navy); font-size:40px; padding:22px 40px; box-shadow:0 20px 40px rgba(11,22,48,.18);">Assistant IA <span style="color:var(--orange)">intégré</span></div>
+    <div class="kt" id="c8-kt" style="top:500px;"></div>
+  </div>
+
+  <!-- 9 · D : 80 000 FCFA -->
+  <div class="scene dark" id="c9">
+    <div class="abs" id="c9-bg" style="left:-80px; top:-80px; width:1240px; height:2080px; background:url(assets/photos/bokeh-or.jpg) center/cover; filter:blur(4px); opacity:0;"></div>
+    <div class="abs" style="inset:0; background:radial-gradient(ellipse at 50% 46%, rgba(11,22,48,.25) 0%, rgba(11,22,48,.7) 55%, rgba(5,11,28,.95) 100%);"></div>
+    <svg class="abs" width="1080" height="1920" style="left:0; top:0;"><circle id="c9-ring" cx="540" cy="930" r="300" fill="none" stroke="#FF7A1A" stroke-width="6" stroke-linecap="round" transform="rotate(-90 540 930)"/></svg>
+    <div class="abs" id="c9-sw1" style="left:540px; top:930px;"><div class="abs" style="left:-300px; top:-300px; width:600px; height:600px; border-radius:50%; border:10px solid var(--orange);"></div></div>
+    <div class="abs" id="c9-sw2" style="left:540px; top:930px;"><div class="abs" style="left:-300px; top:-300px; width:600px; height:600px; border-radius:50%; border:6px solid #fff;"></div></div>
+    <div class="abs" id="c9-lead" style="left:0; width:1080px; top:600px; text-align:center; font:600 60px Inter; color:#C9D3EE; letter-spacing:-1px;">Le tout pour</div>
+    <div class="abs" id="c9-price" style="left:0; width:1080px; top:800px; text-align:center; font-weight:900; font-size:250px; letter-spacing:-10px; color:var(--orange); line-height:1; white-space:nowrap; text-shadow:0 0 40px rgba(255,122,26,.8), 0 0 110px rgba(255,122,26,.45);"><span id="c9-80" style="display:inline-block;">80</span>&nbsp;<span id="c9-000" style="display:inline-block;">000</span></div>
+    <div class="abs" id="c9-fcfa" style="left:0; width:1080px; top:1060px; text-align:center; font:900 110px Inter; letter-spacing:14px; color:#fff;">FCFA</div>
+    <div class="abs" id="c9-pill" style="left:0; width:1080px; top:1230px; text-align:center;"><span style="display:inline-block; padding:18px 40px; border-radius:999px; background:var(--orange); color:var(--navy); font:900 44px Inter; letter-spacing:3px; box-shadow:0 0 50px rgba(255,122,26,.5);">OFFRE SPÉCIALE NOËL</span></div>
+    <div class="abs" id="c9-what" style="left:0; width:1080px; top:1350px; text-align:center; font:700 42px Inter; color:#E9EDF7; line-height:1.3;">Site One Page professionnel<br><span style="color:var(--orange)">+</span> assistant IA intégré</div>
+  </div>
+
+  <!-- 10 · L : Écris-nous, laisse ton numéro -->
+  <div class="scene light" id="c10">
+    <div class="arc" id="c10-arc" style="left:300px; top:-560px; width:1400px; height:1400px;"></div>
+    <div class="abs" id="c10-card" style="left:90px; top:870px; width:900px; height:600px; border-radius:44px; background:#fff; box-shadow:0 50px 100px rgba(11,22,48,.22), 0 10px 24px rgba(11,22,48,.1); z-index:5;">
+      <div class="abs" style="left:44px; top:40px; width:76px; height:76px; border-radius:22px; background:var(--navy);">
+        <div class="abs" style="left:16px; bottom:16px; width:11px; height:20px; background:var(--orange); border-radius:3px;"></div><div class="abs" style="left:31px; bottom:16px; width:11px; height:31px; background:var(--orange); border-radius:3px;"></div><div class="abs" style="left:46px; bottom:16px; width:11px; height:44px; background:var(--orange); border-radius:3px;"></div><div class="abs" style="left:55px; top:12px; width:11px; height:11px; border-radius:50%; background:#fff;"></div>
+      </div>
+      <div class="abs" style="left:140px; top:44px; font:900 38px Inter; color:var(--navy); letter-spacing:-1px;">SCALMIND <span style="color:var(--orange); font-size:24px; vertical-align:12px;">CG</span></div>
+      <div class="abs" style="left:140px; top:90px; font:600 24px Inter; color:#8A93A8;">Nouveau message</div>
+      <div class="abs" style="left:44px; top:160px; font:700 24px Inter; color:#8A93A8; letter-spacing:2px;">TON MESSAGE</div>
+      <div class="abs" id="c10-f1" style="left:44px; top:198px; width:812px; height:96px; border-radius:24px; background:#F3F1EC; border:3px solid #E3DFD6; padding:22px 28px; font:600 40px Inter; color:var(--navy); white-space:nowrap; letter-spacing:-.5px;"><span id="c10-t1"></span><span class="c10c" style="color:var(--orange); font-weight:400;">|</span></div>
+      <div class="abs" style="left:44px; top:320px; font:700 24px Inter; color:#8A93A8; letter-spacing:2px;">TON NUMÉRO</div>
+      <div class="abs" id="c10-f2" style="left:44px; top:358px; width:812px; height:96px; border-radius:24px; background:#F3F1EC; border:3px solid #E3DFD6; padding:22px 28px; font:700 42px Inter; color:var(--navy); white-space:nowrap; letter-spacing:1px;"><span id="c10-t2"></span><span class="c10c" style="color:var(--orange); font-weight:400;">|</span></div>
+      <div class="abs" id="c10-btn" style="left:44px; top:482px; width:812px; height:90px; border-radius:45px; background:var(--orange); font:900 38px Inter; color:var(--navy); text-align:center; line-height:90px;">Envoyer</div>
+    </div>
+    <svg class="abs" id="c10-hand" style="left:700px; top:1400px; z-index:8;" width="110" height="130" viewBox="0 0 44 52"><path d="M14 4c2.2 0 4 1.8 4 4v14l2-.4c1.6-.3 3 .9 3.2 2.4l.1.6 1.7-.3c1.6-.3 3.1.8 3.4 2.4l.1.5 1.5-.2c1.7-.2 3.2 1 3.4 2.7l1.2 10.1c.6 5.2-3 9.9-8.2 10.6l-5.7.7c-3.1.4-6.2-.9-8-3.5L5 36.4c-1-1.4-.7-3.3.6-4.3 1.2-.9 2.9-.8 4 .2l.4.4V8c0-2.2 1.8-4 4-4z" fill="#fff" stroke="#0B1630" stroke-width="2.6" stroke-linejoin="round"/></svg>
+    <div class="kt" id="c10-kt" style="top:330px;"></div>
+  </div>
+
+  <!-- 11 · D : notre développeur te contacte -->
+  <div class="scene dark" id="c11">
+    <div class="photo" id="c11-photo" style="left:60px; top:860px; width:960px; height:640px; box-shadow:0 50px 120px rgba(0,0,0,.6);">
+      <img class="ph" src="assets/photos/table-telephone.jpg" style="filter:brightness(.62) saturate(.75) contrast(1.05);">
+      <div class="abs" style="inset:0; background:linear-gradient(180deg, rgba(11,22,48,.45), rgba(11,22,48,.15) 45%, rgba(11,22,48,.55)); mix-blend-mode:multiply;"></div>
+      <div class="abs" id="c11-glow" style="left:470px; top:150px; width:320px; height:320px; border-radius:50%; background:radial-gradient(circle, rgba(255,140,60,.45), rgba(255,122,26,0) 68%); mix-blend-mode:screen;"></div>
+      <div class="abs" id="c11-screen" style="left:0; top:0; width:300px; height:510px; transform-origin:0 0; mix-blend-mode:screen; border-radius:18px; overflow:hidden; background:linear-gradient(180deg, #24345F 0%, #101A36 55%, #3B1C08 100%);">
+        <div class="abs" style="left:0; width:300px; top:34px; text-align:center; font:700 22px Inter; color:#AFC0E6; letter-spacing:1px;">Appel entrant</div>
+        <div class="abs" style="left:0; width:300px; top:64px; text-align:center; font:900 36px Inter; color:#fff; letter-spacing:-1px;">SCALMIND CG</div>
+        <div class="abs" style="left:90px; top:140px; width:120px; height:120px; border-radius:50%; background:#FF7A1A;"><div class="abs" style="left:30px; bottom:32px; width:16px; height:28px; background:#fff; border-radius:3px;"></div><div class="abs" style="left:52px; bottom:32px; width:16px; height:42px; background:#fff; border-radius:3px;"></div><div class="abs" style="left:74px; bottom:32px; width:16px; height:58px; background:#fff; border-radius:3px;"></div></div>
+        <div class="abs" id="c11-ans" style="left:105px; top:370px; width:90px; height:90px; border-radius:50%; background:#FF8A33; display:flex; align-items:center; justify-content:center;"><svg width="48" height="48" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z" fill="#fff"/></svg></div>
+      </div>
+    </div>
+    <div class="abs" id="c11-rings" style="left:678px; top:1153px; z-index:4;"></div>
+    <svg class="abs" width="1080" height="1920" style="left:0; top:0; z-index:5;"><path id="c11-line" d="M560 1060 C 610 1070, 640 1100, 664 1140" stroke="#FF7A1A" stroke-width="5" fill="none" stroke-linecap="round"/><circle id="c11-dot" cx="667" cy="1146" r="10" fill="#FF7A1A"/></svg>
+    <div class="abs" id="c11-notif" style="left:96px; top:960px; width:480px; padding:24px; border-radius:30px; background:rgba(255,255,255,.96); box-shadow:0 30px 70px rgba(0,0,0,.45); display:flex; gap:20px; align-items:center; z-index:6;">
+      <div style="width:84px; height:84px; border-radius:50%; background:var(--orange); flex:none; display:flex; align-items:center; justify-content:center;"><svg width="46" height="46" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z" fill="#fff"/></svg></div>
+      <div><div style="font:700 24px Inter; color:#8A93A8; letter-spacing:1px;">APPEL ENTRANT</div><div style="font:900 34px Inter; color:var(--navy); letter-spacing:-.5px; margin-top:4px;">SCALMIND CG</div><div style="font:700 26px Inter; color:#B84A00; margin-top:2px;">Ton développeur</div></div>
+    </div>
+    <div class="kt" id="c11-kt" style="top:380px;"></div>
+  </div>
+
+  <!-- 12 · L : Offre valable jusqu'au 25 décembre (calendrier) -->
+  <div class="scene light" id="c12">
+    <img class="abs" src="assets/photos/cadeau-sapin.jpg" style="left:160px; top:1260px; width:1080px; mix-blend-mode:multiply; filter:brightness(1.07) contrast(1.06); transform:rotate(180deg);">
+    <div class="abs" id="c12-cal" style="left:540px; top:1080px;">
+      <div class="abs" style="left:-300px; top:-360px; width:600px; height:700px; border-radius:36px; background:#fff; box-shadow:0 50px 100px rgba(11,22,48,.25);"></div>
+      <div class="abs" id="c12-pages" style="left:-300px; top:-230px; width:600px; height:570px;"></div>
+      <div class="abs" id="c12-band" style="left:-300px; top:-360px; width:600px; height:140px; border-radius:36px 36px 0 0; background:var(--orange); text-align:center; font:900 52px Inter; color:#fff; letter-spacing:5px; line-height:150px;">DÉCEMBRE 2026</div>
+      <div class="abs" style="left:-300px; top:-360px; width:600px; height:40px;">
+        <i class="abs" style="left:110px; top:-30px; width:26px; height:70px; border-radius:13px; background:var(--navy);"></i><i class="abs" style="left:230px; top:-30px; width:26px; height:70px; border-radius:13px; background:var(--navy);"></i><i class="abs" style="left:344px; top:-30px; width:26px; height:70px; border-radius:13px; background:var(--navy);"></i><i class="abs" style="left:464px; top:-30px; width:26px; height:70px; border-radius:13px; background:var(--navy);"></i>
+      </div>
+    </div>
+    <svg class="abs" width="1080" height="1920" style="left:0; top:0; z-index:9;"><path id="c12-ell" d="M560 905 C 760 900, 830 990, 800 1120 C 770 1240, 380 1250, 300 1150 C 230 1050, 330 905, 600 902" fill="none" stroke="#FF7A1A" stroke-width="10" stroke-linecap="round"/></svg>
+    <div class="kt" id="c12-kt" style="top:380px;"></div>
+  </div>
+
+  <!-- 13 · D : signature + rappel de l'offre -->
+  <div class="scene dark" id="c13">
+    <div class="abs" id="c13-icon" style="left:450px; top:400px; width:180px; height:180px;">
+      <div class="abs c13b" style="left:15px;  bottom:0; width:39px; height:75px; background:var(--orange); border-radius:7px 7px 2px 2px; transform-origin:50% 100%;"></div>
+      <div class="abs c13b" style="left:70px;  bottom:0; width:39px; height:120px; background:var(--orange); border-radius:7px 7px 2px 2px; transform-origin:50% 100%;"></div>
+      <div class="abs c13b" style="left:126px; bottom:0; width:39px; height:172px; background:var(--orange); border-radius:7px 7px 2px 2px; transform-origin:50% 100%;"></div>
+      <div class="abs" id="c13-dot" style="left:159px; top:-36px; width:35px; height:35px; border-radius:50%; background:#fff; box-shadow:0 0 30px rgba(255,255,255,.7);"></div>
+    </div>
+    <div class="abs" id="c13-word" style="left:0; width:1080px; top:600px; text-align:center; font-weight:900; font-size:140px; letter-spacing:-6px; color:#fff; line-height:1;">SCALMIND<span style="color:var(--orange); font-size:.45em; letter-spacing:0; vertical-align:.95em; margin-left:10px; text-shadow:0 0 30px rgba(255,122,26,.7);">CG</span></div>
+    <div class="abs" id="c13-sub" style="left:0; width:1080px; top:770px; text-align:center; font:700 40px Inter; color:#C9D3EE;">Brazzaville <span style="color:var(--orange)">|</span> Pointe-Noire</div>
+    <div class="abs" id="c13-card" style="left:110px; top:880px; width:860px; height:440px; border-radius:40px; background:linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.03)); border:2px solid rgba(255,122,26,.45); box-shadow:0 0 80px rgba(255,122,26,.15);">
+      <div class="abs" style="left:0; width:860px; top:44px; text-align:center; font:900 30px Inter; letter-spacing:6px; color:var(--orange);">OFFRE SPÉCIALE NOËL</div>
+      <div class="abs" style="left:0; width:860px; top:100px; text-align:center; font:700 38px Inter; color:#fff; line-height:1.25;">Site One Page professionnel<br>+ assistant IA intégré</div>
+      <div class="abs" id="c13-price" style="left:0; width:860px; top:208px; text-align:center; font-weight:900; font-size:120px; letter-spacing:-5px; color:var(--orange); white-space:nowrap; text-shadow:0 0 30px rgba(255,122,26,.7);">80 000 <span style="font-size:60px; letter-spacing:4px; color:#fff; text-shadow:none;">FCFA</span></div>
+      <div class="abs" style="left:0; width:860px; top:356px; text-align:center; font:700 32px Inter; color:#C9D3EE;">Jusqu'au <span style="color:#fff">25 décembre 2026</span></div>
+    </div>
+    <div class="abs" id="c13-cta" style="left:0; width:1080px; top:1370px; text-align:center;"><span style="display:inline-block; padding:24px 46px; border-radius:999px; background:var(--orange); color:var(--navy); font:900 46px Inter; box-shadow:0 0 60px rgba(255,122,26,.5); white-space:nowrap;">Écris-nous + laisse ton numéro</span></div>
+    <div class="abs" id="c13-cta2" style="left:0; width:1080px; top:1484px; text-align:center; font:600 32px Inter; color:#C9D3EE;">Notre développeur te contacte.</div>
+  </div>
+
+  <!-- décor commun -->
+  <canvas id="snow" width="540" height="960" style="width:1080px; height:1920px;"></canvas>
+  <div class="barcode" id="barcode"></div>
+  <div class="brandmark" id="brandmark">SCALMIND CG · OFFRE NOËL 2026 · 242</div>
+  <div id="flash"></div>
+  <div id="wipe"><div id="wipe-c"></div></div>
+  <canvas id="grain" width="540" height="960" style="width:1080px; height:1920px;"></canvas>
+</div>
+
+<script>
+const DUR = 30;
+// voix off (Mbayo, ElevenLabs) découpée en segments : [début source, fin source, décalage dans le montage]
+const SEG = [[0,2.67,.5],[2.67,3.785,1.0],[3.785,5.638,1.5],[5.638,8.65,1.9],[8.65,9.822,2.6],[9.822,11.86,2.9],[11.86,13.6,4.07],[13.6,15.34,5.58],[15.34,17.126,5.75],[17.126,19.4,5.95]];
+const mapT = s => { for (const [a,b,o] of SEG) if (s>=a && s<b) return s+o; return s+5.95; };
+// [mot, début dans la voix source]
+const WORDS = [["Ton",.137],["entreprise",.24],["mérite",.96],["une",1.4],["présence",1.52],["digitale",1.92],
+["Un",2.838],["site",2.96],["pro",3.32],["une",3.81],["image",4.08],["de",4.28],["marque",4.4],["plus",4.84],["forte",5.08],
+["Avec",5.668],["l'assistant",5.92],["IA",6.48],["tes",6.94],["clients",7.2],["ont",7.44],["une",7.68],["réponse",7.84],
+["Spécial",8.853],["Noël",9.28],["site",9.86],["One",10.16],["Page",10.4],["plus",10.72],["assistant",11.12],["IA",11.44],
+["80",11.93],["000",12.48],["francs",12.64],["CFA",12.88],
+["Écris-nous",13.72],["laisse",14.44],["ton",14.64],["numéro",14.8],["notre",15.45],["développeur",15.68],["te",16.16],["contacte",16.48],
+["Offre",17.146],["valable",17.44],["jusqu'au",17.88],["25",18.24],["décembre",18.64]];
+const W = i => mapT(WORDS[i][1]);
+window.WORDTIMES = WORDS.map((w,i)=>[w[0], +W(i).toFixed(3)]);
+const $ = id => document.getElementById(id);
+const clamp = (x,a=0,b=1) => Math.min(b, Math.max(a,x));
+const pr = (t,a,b) => clamp((t-a)/(b-a));
+const eo = x => 1-Math.pow(1-x,3), eo5 = x => 1-Math.pow(1-x,5), ei = x => x*x, eio = x => x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back = x => { const c1=1.70158,c3=c1+1; return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2); };
+const elastic = x => x<=0?0:x>=1?1:Math.pow(2,-10*x)*Math.sin((x*10-.75)*(2*Math.PI)/3)+1;
+const lerp = (a,b,x) => a+(b-a)*x;
+function st(el,o){ el = typeof el==='string'?$(el):el; for (const k in o) el.style[k]=o[k]; }
+function draw(path, x){ const L = path.getTotalLength(); path.style.strokeDasharray = `${L}`; path.style.strokeDashoffset = `${L*(1-x)}`; }
+
+// ---- scènes : [id, début, fin, fond, lignes] ; mot = [index, 's'|'k', taille?, texte?]
+const S = [
+  ['c1',  0,          W(3)-.08,  'L', [[[0,'s']],[[1,'k']],[[2,'s']]]],
+  ['c2',  W(3)-.08,   W(6)-.2,   'D', [[[3,'s'],[4,'s']],[[5,'k']]]],
+  ['c3',  W(6)-.2,    W(9)-.12,  'L', [[[6,'s'],[7,'s']],[[8,'k',190]]]],
+  ['c4',  W(9)-.12,   W(15)-.17, 'L', [[[9,'s'],[10,'s']],[[11,'s'],[12,'s']],[[13,'s'],[14,'k']]]],
+  ['c5',  W(15)-.17,  W(18)-.08, 'D', [[[15,'s']],[[16,'s']],[[17,'k',250]]]],
+  ['c6',  W(18)-.08,  W(23)-.2,  'L', [[[18,'s'],[19,'s']],[[20,'s'],[21,'s']],[[22,'k']]]],
+  ['c7',  W(23)-.2,   W(25)-.1,  'D', [[[23,'s']],[[24,'k',250]]]],
+  ['c8',  W(25)-.1,   14.95,     'L', [[[25,'s'],[26,'k',130],[27,'k',130]],[[28,'s',null,'+'],[29,'s'],[30,'k',130]]]],
+  ['c9',  14.95,      W(35)-.32, 'D', null],
+  ['c10', W(35)-.32,  W(39)-.06, 'L', [[[35,'k',128]],[[36,'s'],[37,'s']],[[38,'k']]]],
+  ['c11', W(39)-.06,  W(43)-.2,  'D', [[[39,'s']],[[40,'k',118]],[[41,'s'],[42,'s']]]],
+  ['c12', W(43)-.2,   25.45,     'L', [[[43,'s'],[44,'s']],[[45,'s']]]],
+  ['c13', 25.45,      DUR,       'D', null],
+];
+window.CUTS = S.slice(1).map(s=>+s[1].toFixed(3));
+window.SCENES = S.map(s=>[s[0], +s[1].toFixed(3), +s[2].toFixed(3)]);
+
+// construit la typo
+S.forEach(([id,a,b,bg,lines])=>{
+  if (!lines) return; const h = $(id+'-kt'); if (!h) return;
+  h.innerHTML = lines.map(l=>'<span class="line">'+l.map(([i,c,sz,tx])=>`<span class="w ${c}" data-i="${i}" ${sz?`style="font-size:${sz}px"`:''}>${tx || WORDS[i][0].replace(/[,.:…!]$/,'')}</span>`).join(' ')+'</span>').join('');
+});
+// code-barres
+(function(){ const b=$('barcode'); const ws=[4,2,6,2,3,8,2,4,2,6,3,2,7,2,4,3,2,6,2,3,5,2]; b.innerHTML = ws.map(w=>`<i style="width:${w}px"></i>`).join(''); })();
+
+// site démo (plan 3)
+$('c3-scroll').innerHTML = `
+  <div style="position:relative; height:84px; background:#12352B; display:flex; align-items:center; padding:0 40px; justify-content:space-between;">
+    <div style="font:900 30px Inter; color:#E2A93B; letter-spacing:5px;">LE FLEUVE</div>
+    <div style="font:700 20px Inter; color:#DDE8E2; display:flex; gap:30px;"><span>Accueil</span><span>Carte</span><span>Réserver</span><span>Contact</span></div>
+  </div>
+  <div style="position:relative; height:470px; background:url(assets/plat.jpg) center/cover;">
+    <div style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(18,53,43,.92), rgba(18,53,43,.35) 70%, rgba(18,53,43,.1));"></div>
+    <div style="position:absolute; left:50px; top:96px; font:900 76px Inter; color:#fff; line-height:1; letter-spacing:-2px;">Saveurs<br>du fleuve</div>
+    <div style="position:absolute; left:52px; top:280px; font:600 24px Inter; color:#E8EFEA;">Cuisine congolaise · Brazzaville</div>
+    <div style="position:absolute; left:50px; top:340px; padding:20px 38px; border-radius:40px; background:#E2A93B; font:800 26px Inter; color:#12352B;">Réserver une table</div>
+  </div>
+  <div style="position:relative; height:420px; padding:40px 50px;">
+    <div style="font:900 44px Inter; color:#12352B;">Notre carte</div>
+    <div style="display:flex; gap:24px; margin-top:28px;">
+      ${['Poisson braisé','Saka-saka','Pondu'].map((n,k)=>`<div style="flex:1; height:250px; border-radius:20px; background:#fff; box-shadow:0 10px 24px rgba(0,0,0,.08); overflow:hidden;"><div style="height:160px; background:url(assets/plat.jpg) ${30+k*25}% ${40+k*10}%/260%;"></div><div style="padding:16px 20px; font:800 24px Inter; color:#12352B;">${n}</div></div>`).join('')}
+    </div>
+  </div>
+  <div style="position:relative; height:420px; padding:40px 50px; background:#12352B;">
+    <div style="font:900 44px Inter; color:#E2A93B;">Contact</div>
+    <div style="margin-top:24px; width:560px; height:250px; border-radius:20px; background:linear-gradient(135deg,#2B5446,#1B4437); position:relative;"><div style="position:absolute; left:250px; top:90px; width:50px; height:50px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); background:#E2A93B;"></div></div>
+  </div>
+  <div style="position:absolute; right:30px; top:470px; width:96px; height:96px; border-radius:50%; background:#FF7A1A; box-shadow:0 10px 30px rgba(0,0,0,.3); display:flex; align-items:center; justify-content:center;"><svg width="50" height="50" viewBox="0 0 100 100"><path d="M50 10 C53 34 66 47 90 50 C66 53 53 66 50 90 C47 66 34 53 10 50 C34 47 47 34 50 10z" fill="#fff"/></svg></div>`;
+
+// homographie : rectangle w×h → quadrilatère (coins HG, HD, BD, BG)
+function quad(w,h,q){
+  const src=[[0,0],[w,0],[w,h],[0,h]], A=[], B=[];
+  for (let i=0;i<4;i++){ const [x,y]=src[i], [u,v]=q[i]; A.push([x,y,1,0,0,0,-u*x,-u*y]); B.push(u); A.push([0,0,0,x,y,1,-v*x,-v*y]); B.push(v); }
+  for (let c=0;c<8;c++){ let p=c; for (let r=c+1;r<8;r++) if (Math.abs(A[r][c])>Math.abs(A[p][c])) p=r; [A[c],A[p]]=[A[p],A[c]]; [B[c],B[p]]=[B[p],B[c]];
+    for (let r=0;r<8;r++){ if (r===c) continue; const f=A[r][c]/A[c][c]; for (let k=c;k<8;k++) A[r][k]-=f*A[c][k]; B[r]-=f*B[c]; } }
+  const [a,b,c,d,e,f,g,hh] = B.map((v,i)=>v/A[i][i]);
+  return `matrix3d(${a},${d},0,${g},${b},${e},0,${hh},0,0,1,0,${c},${f},0,1)`;
+}
+$('c3-scroll2').innerHTML = $('c3-scroll').innerHTML;
+$('c3-site').style.transform = quad(1000,625,[[435,38],[853,24],[851,354],[439,371]]);
+$('c11-screen').style.transform = quad(300,510,[[579.5,236],[647.5,234],[661,352],[590.5,355]]);
+
+// logos en orbite (plan 2)
+const LOGOS = ['google-g','googlemaps','whatsapp','facebook','instagram','tiktok'];
+$('c2-tiles').innerHTML = LOGOS.map(n=>`<div class="tile c2t"><img src="assets/logos/${n}.svg"></div>`).join('');
+$('c2-links').innerHTML = LOGOS.map(()=>`<line class="c2l" x1="540" y1="1240" x2="540" y2="1240" stroke="rgba(255,122,26,.55)" stroke-width="3"/>`).join('');
+// libellés de la vue éclatée (plan 4)
+const C4L = [['Ton logo', 70, 650],['Tes photos', 700, 1080],['Tes couleurs', 690, 690]];
+$('c4-labels').innerHTML = C4L.map(([txt,x,y])=>`<div class="pill c4p" style="left:${x}px; top:${y}px; background:#fff; color:var(--navy); box-shadow:0 16px 40px rgba(11,22,48,.18); z-index:6;"><span style="display:inline-block; width:16px; height:16px; border-radius:50%; background:var(--orange); margin-right:14px; vertical-align:2px;"></span>${txt}</div>`).join('');
+// hexagones (plan 5)
+const HEX = [
+  `<svg width="70" height="70" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="#FF7A1A"/><circle cx="8.5" cy="11" r="1.3" fill="#0B1630"/><circle cx="12" cy="11" r="1.3" fill="#0B1630"/><circle cx="15.5" cy="11" r="1.3" fill="#0B1630"/></svg>`,
+  `<svg width="70" height="70" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#FF7A1A"/></svg>`,
+  `<svg width="70" height="70" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#FF7A1A" stroke-width="2.4"/><path d="M12 7v5l3.5 2" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`,
+  `<svg width="70" height="70" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" stroke="#FF7A1A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`];
+$('c5-hexes').innerHTML = HEX.map(s=>`<div class="c5h abs"><div class="hexo"></div><div class="hex">${s}</div></div>`).join('');
+// pages du calendrier (plan 12) : 15 → 25 décembre 2026
+const JOURS = {15:'MARDI',16:'MERCREDI',17:'JEUDI',18:'VENDREDI',19:'SAMEDI',20:'DIMANCHE',21:'LUNDI',22:'MARDI',23:'MERCREDI',24:'JEUDI',25:'VENDREDI'};
+$('c12-pages').innerHTML = Object.keys(JOURS).map(d=>+d).sort((a,b)=>b-a).map(d=>`<div class="abs c12p" data-d="${d}" style="left:0; top:0; width:600px; height:570px; background:#fff; border-radius:0 0 36px 36px; transform-origin:50% 0; ${d<25?'box-shadow:0 2px 0 #ECE8E0;':''}"><div class="abs" style="left:0; width:600px; top:30px; text-align:center; font-weight:900; font-size:330px; letter-spacing:-14px; line-height:1; color:${d===25?'#0B1630':'#0B1630'};">${d}</div><div class="abs" style="left:0; width:600px; top:400px; text-align:center; font:800 44px Inter; letter-spacing:8px; color:${d===25?'#FF7A1A':'#9AA1B2'};">${JOURS[d]}</div></div>`).join('');
+// anneaux d'appel (plan 11)
+$('c11-rings').innerHTML = [0,1,2].map(()=>`<div class="abs c11r" style="left:-90px; top:-90px; width:180px; height:180px; border-radius:50%; border:5px solid #FF7A1A;"></div>`).join('');
+
+// neige (déterministe)
+const sctx = $('snow').getContext('2d');
+const FLAKES = Array.from({length:120},(_,k)=>{ const r=(n)=>{ const x=Math.sin(k*127.1+n*311.7)*43758.5453; return x-Math.floor(x); }; return {x:r(1)*540, y:r(2)*960, s:.6+r(3)*2.2, v:18+r(4)*40, w:r(5)*6.28, a:.35+r(6)*.6}; });
+function snow(t, on, alpha){
+  sctx.clearRect(0,0,540,960); if (!on) return;
+  for (const f of FLAKES){ const y=(f.y + t*f.v)%980 - 10, x=(f.x + Math.sin(t*.9+f.w)*14 + 540)%540;
+    sctx.globalAlpha = f.a*alpha; sctx.fillStyle='#fff'; sctx.beginPath(); sctx.arc(x,y,f.s,0,6.283); sctx.fill(); }
+  sctx.globalAlpha = 1;
+}
+// grain
+const gctx = $('grain').getContext('2d'); const gimg = gctx.createImageData(540,960);
+function grain(seed){ let x = seed*9301+49297; const d=gimg.data; for (let i=0;i<d.length;i+=4){ x=(x*1103515245+12345)&0x7fffffff; const v=(x>>16)&255; d[i]=d[i+1]=d[i+2]=v; d[i+3]=255; } gctx.putImageData(gimg,0,0); }
+
+// animation des mots : apparition au moment exact où ils sont prononcés
+function animWords(id, t){
+  const h = $(id+'-kt'); if (!h) return;
+  h.querySelectorAll('.w').forEach(el=>{
+    const i = +el.dataset.i; const ts = W(i) - .04; const isK = el.classList.contains('k');
+    const x = pr(t, ts, ts + (isK? .32 : .18));
+    if (isK){ const s = x<=0?0:lerp(1.6,1,eo5(x)); st(el,{opacity:clamp(x*2.5), transform:`scale(${s})`, filter:`blur(${(1-x)*14}px)`}); }
+    else st(el,{opacity:clamp(x*2), transform:`translateY(${(1-eo(x))*36}px)`, filter:`blur(${(1-x)*6}px)`});
+  });
+}
+function punch(t, ts){ let a=0; for (const w of ts){ const d=t-w; if (d>=0 && d<.25) a=Math.max(a,(1-d/.25)); } return a; }
+const pop = (t,a,d=.35) => { const x=pr(t,a,a+d); return x<=0?0:back(x); };
+
+window.renderFrame = function(t){
+  let cur = null;
+  for (const s of S){ const on = t>=s[1]-1e-4 && t<s[2]; $(s[0]).style.display = on?'block':'none'; if (on) cur = s; }
+  if (!cur) cur = S[S.length-1];
+  const [id,a,b,bg] = cur; const L = bg==='L'; const lt = t-a, sp = pr(t,a,b);
+  st('barcode',{color:L?'#0B1630':'#fff', opacity:L?.85:.35});
+  st('brandmark',{color:L?'#0B1630':'#fff', display:['c6','c13'].includes(id)?'none':'block'});
+  // zoom lent + secousse au mot fort
+  const keys = (cur[4]||[]).flat().filter(w=>w[1]==='k').map(w=>W(w[0]));
+  if (id==='c9') keys.push(W(31), W(32));
+  const pu = punch(t, keys);
+  st(id,{transform:`scale(${1+sp*.05 + pu*.025}) rotate(${pu*Math.sin(t*60)*.4}deg)`});
+  animWords(id, t);
+  // transition en cercle (clair ↔ sombre)
+  const i = S.indexOf(cur); const prev = S[i-1];
+  const wp = pr(t, a, a+.28);
+  if (prev && prev[3] !== bg && wp < 1){ st('wipe',{display:'block'}); st('wipe-c',{background:L?'#F6F3EE':'#0B1630', transform:`scale(${eio(wp)})`, opacity:1}); $(id).style.clipPath = `circle(${eio(wp)*1200}px at 540px 960px)`; }
+  else { $(id).style.clipPath = 'none'; st('wipe',{display:'none'}); }
+  $('stage').style.background = prev && wp<1 ? (prev[3]==='L'?'#F6F3EE':'#0B1630') : (L?'#F6F3EE':'#0B1630');
+  grain(Math.floor(t*30)%8+1);
+  snow(t, ['c7','c9','c13'].includes(id), id==='c9'? clamp(pr(t,15.9,16.3)) : id==='c13' ? .55 : 1);
+  let fl = 0;
+
+  if (id==='c1'){
+    const o = eo5(pr(t,a,a+.55)); st('c1-photo',{transform:`translateY(${(1-o)*700}px) rotate(${lerp(6,-2,o) + Math.sin(t*1.6)*.4}deg)`, opacity:clamp(o*2)});
+    const r = pr(t,.45,1.25); st('c1-ring',{opacity:(r>0&&r<1)?1-r:0, transform:`scale(${lerp(.3,1.1,eo(r))})`});
+    draw($('c1-line'), eo(pr(t,.5,.75)));
+    const s = pr(t,.62,.95); st('c1-search',{opacity:clamp(s*3), transform:`translateY(${(1-eo5(s))*120}px) scale(${s<=0?0:lerp(.85,1,back(s))})`});
+    const txt='ton entreprise', n=Math.round(pr(t,.85,1.45)*txt.length); $('c1-typed').textContent = txt.slice(0,n);
+    $('c1-caret').style.opacity = (n<txt.length || Math.floor(t*3)%2===0)?1:0;
+  }
+  if (id==='c2'){
+    const c = pop(t, W(4)-.05, .4); st('c2-core',{transform:`scale(${c})`});
+    const burst = W(5)-.12; const tiles = document.querySelectorAll('.c2t'), links = document.querySelectorAll('.c2l');
+    st('c2-orbit',{opacity:eo(pr(t,burst,burst+.4))});
+    tiles.forEach((el,k)=>{
+      const p = pr(t, burst+k*.05, burst+.45+k*.05); const rr = p<=0?0:back(p);
+      const ang = k*Math.PI*2/6 + (t-a)*.55 - .5; const x = 540 + 390*Math.cos(ang)*rr, y = 1240 + 170*Math.sin(ang)*rr;
+      const depth = (Math.sin(ang)+1)/2; const sc = (.72 + .4*depth) * clamp(p*1.6);
+      st(el,{left:x+'px', top:y+'px', transform:`scale(${sc})`, zIndex: depth>.5 ? 60 : 10, opacity:clamp(p*3)});
+      links[k].setAttribute('x2', x); links[k].setAttribute('y2', y); links[k].style.opacity = clamp(p*2)*.8;
+    });
+  }
+  if (id==='c3'){
+    const o = eo5(pr(t,a,a+.5)); st('c3-photo',{transform:`translateY(${(1-o)*800}px) rotate(${lerp(-5,1.5,o)}deg)`});
+    const scy = -eio(pr(t,a+.55,b))*760; st('c3-scroll',{transform:`translateY(${scy}px)`}); st('c3-scroll2',{transform:`translateY(${scy}px)`});
+    const c = pr(t,W(7)-.02,W(7)+.32); st('c3-chip',{opacity:clamp(c*3), transform:`scale(${c<=0?0:back(c)}) rotate(-3deg)`}); draw($('c3-line'), eo(pr(t,W(7)+.1,W(7)+.4))); st('c3-dot',{opacity:pr(t,W(7)+.35,W(7)+.4)});
+    const g = pr(t,W(8),W(8)+.3); st('c3-tag',{opacity:clamp(g*3), transform:`scale(${g<=0?0:back(g)}) rotate(4deg)`});
+    st('c3-arc',{transform:`rotate(${lt*14}deg)`});
+  }
+  if (id==='c4'){
+    const rot = eio(pr(t,a,a+.5));
+    const ex = eo5(pr(t,a+.25,a+.75)) * (1 - ei(pr(t,W(14)-.16,W(14)-.02))) + (t>W(14)-.02 ? Math.sin(pr(t,W(14)-.02,W(14)+.3)*Math.PI)*.08 : 0);
+    st('c4-grp',{transform:`scale(${lerp(.8,.92,rot)}) rotateX(${lerp(0,56,rot)}deg) rotateZ(${lerp(0,-36,rot) + Math.sin(t*.8)*1.5}deg)`});
+    document.querySelectorAll('.c4l').forEach((el,k)=>{ st(el,{transform:`translateZ(${k*150*ex}px)`}); });
+    const ts=[W(10),W(12),W(13)];
+    document.querySelectorAll('.c4p').forEach((el,k)=>{ const p=pr(t,ts[k]-.05,ts[k]+.3), q=pr(t,W(14)-.16,W(14)); st(el,{opacity:clamp(p*3)*(1-q), transform:`scale(${(p<=0?0:back(p))*(1-q*.3)})`}); });
+    if (t>W(14)-.02) fl = (1-pr(t,W(14)-.02,W(14)+.18))*.25;
+  }
+  if (id==='c5'){
+    const o = pop(t, a+.02, .5); st('c5-orb',{transform:`scale(${o}) translateY(${Math.sin(t*2)*10}px)`});
+    st('c5-ball',{transform:`scale(${1+punch(t,[W(17)])*.12 + Math.sin(t*5)*.015})`});
+    st('c5-ring1',{transform:`rotate(${t*40}deg)`}); st('c5-ring2',{transform:`rotate(${-t*60}deg)`});
+    st('c5-halo',{opacity:.7+.3*Math.sin(t*4)});
+    document.querySelectorAll('.c5h').forEach((el,k)=>{ const p=pr(t,W(17)-.1+k*.06,W(17)+.3+k*.06); const ang = -Math.PI/2 + k*Math.PI/2 + .6 + (t-a)*.6; const rr = p<=0?0:back(p);
+      st(el,{left:(540+370*Math.cos(ang)*rr)+'px', top:(1240+230*Math.sin(ang)*rr)+'px', opacity:clamp(p*3), transform:`scale(${.9+.15*Math.sin(ang)}) rotate(${Math.sin(t*2+k)*6}deg)`}); });
+  }
+  if (id==='c6'){
+    const o = eo5(pr(t,a,a+.5)); st('c6-phone',{transform:`translateY(${(1-o)*1000}px) rotate(${2*Math.sin(t*1.3)}deg)`});
+    const q = pr(t,a+.25,a+.55); st('c6-q',{opacity:clamp(q*3), transform:`translateY(${(1-eo5(q))*40}px) scale(${q<=0?0:lerp(.6,1,back(q))})`, transformOrigin:'100% 100%'});
+    const dOn = t>a+.6 && t<W(22)-.05; st('c6-dots',{opacity:dOn?1:0});
+    document.querySelectorAll('.c6d').forEach((el,k)=>{ st(el,{transform:`translateY(${-Math.max(0,Math.sin(t*12-k*.9))*7}px)`}); });
+    const an = pr(t,W(22)-.05,W(22)+.3); st('c6-a',{opacity:clamp(an*3), transform:`scale(${an<=0?0:lerp(.6,1,back(an))})`, transformOrigin:'0 100%'});
+    const ch = pr(t,W(22)+.4,W(22)+.7); st('c6-chips',{opacity:clamp(ch*3), transform:`translateY(${(1-eo5(ch))*30}px)`});
+    draw($('c6-ell'), eio(pr(t,W(22)+.55,W(22)+1.05))); $('c6-ell').style.opacity = t>W(22)+.55?1:0;
+    const g = pr(t,a+.35,a+.65); st('c6-tag',{opacity:clamp(g*3), transform:`scale(${g<=0?0:back(g)}) rotate(5deg)`});
+    st('c6-arc',{transform:`rotate(${-lt*12}deg)`});
+  }
+  if (id==='c7'){
+    st('c7-bg',{transform:`scale(${1.05+sp*.08}) translateY(${-sp*40}px)`});
+    const d1 = pr(t,a+.05,a+.9), d2 = pr(t,a+.15,a+1.0);
+    st('c7-o1',{transform:`translateY(${(elastic(d1)-1)*600}px) rotate(${Math.sin(t*2.2)*6*(1-d1*.5)}deg)`, transformOrigin:'0 0'});
+    st('c7-o2',{transform:`translateY(${(elastic(d2)-1)*500}px) rotate(${Math.sin(t*2.6+1)*7*(1-d2*.5)}deg)`, transformOrigin:'0 0'});
+  }
+  if (id==='c8'){
+    st('c8-deco',{transform:`translateY(${Math.sin(t*1.2)*6}px) scale(${1+sp*.03})`});
+    const bx = pr(t,a,a+.45); st('c8-box',{transform:`translateY(${(1-eo5(bx))*900}px) rotate(${Math.sin(t*14)*1.2*(t<W(28)-.05?pr(t,a+.5,W(28)-.05):0)}deg)`});
+    const lid = pr(t,W(28)-.08,W(28)+.5); st('c8-lid',{transform:`translate(${lid*260}px, ${-eo(lid)*560 + ei(lid)*180}px) rotate(${lid*48}deg)`, opacity:1-pr(t,W(28)+.3,W(28)+.5)});
+    const ry = pr(t,W(28)-.05,W(28)+.35); st('c8-rays',{opacity:clamp(ry*2)*.9, transform:`scale(${eo5(ry)}) rotate(${t*18}deg)`});
+    const p1 = pr(t,W(28)-.02,W(28)+.45), p2 = pr(t,W(29)-.05,W(29)+.42), pl = pop(t,W(28)+.15,.35);
+    st('c8-p1',{opacity:clamp(p1*4), transform:`translate(-50%, ${lerp(140,-120,eo5(p1))}px) scale(${lerp(.3,1,eo5(p1))})`});
+    st('c8-plus',{opacity:clamp(pl*2), transform:`translateY(${lerp(140,-12,clamp(pl))}px) scale(${pl}) rotate(${(1-clamp(pl))*-90}deg)`});
+    st('c8-p2',{opacity:clamp(p2*4), transform:`translate(-50%, ${lerp(140,96,eo5(p2))}px) scale(${lerp(.3,1,eo5(p2))})`});
+  }
+  if (id==='c9'){
+    st('c9-bg',{opacity: lerp(0,.22,pr(t,a,15.9)) + .26*pr(t,15.98,16.2), transform:`scale(${1.04+sp*.08})`});
+    const lead = pr(t,15.1,15.45); st('c9-lead',{opacity:clamp(lead*2)*(1-pr(t,15.85,15.98)*.6), transform:`translateY(${(1-eo(lead))*30}px)`, filter:`blur(${(1-lead)*6}px)`});
+    const ring = $('c9-ring'); draw(ring, eio(pr(t,15.05,15.98))); ring.style.opacity = t<16 ? 1 : 0;
+    const p80 = pr(t,W(31)-.04,W(31)+.26), p000 = pr(t,W(32)-.04,W(32)+.26);
+    st('c9-80',{opacity:clamp(p80*3), transform:`scale(${p80<=0?0:lerp(2.2,1,eo5(p80))})`, filter:`blur(${(1-p80)*18}px)`});
+    st('c9-000',{opacity:clamp(p000*3), transform:`scale(${p000<=0?0:lerp(2.2,1,eo5(p000))})`, filter:`blur(${(1-p000)*18}px)`});
+    st('c9-price',{transform:`translateY(${Math.sin(t*2)*4}px) scale(${1+punch(t,[W(31),W(32)])*.06})`});
+    const fc = pr(t,W(33)-.03,W(33)+.3); st('c9-fcfa',{opacity:clamp(fc*3), letterSpacing:`${lerp(60,14,eo5(fc))}px`});
+    const sw1 = pr(t,W(31),W(31)+.7), sw2 = pr(t,W(32),W(32)+.7);
+    st('c9-sw1',{opacity:(sw1>0&&sw1<1)?(1-sw1):0, transform:`scale(${lerp(.6,2.6,eo(sw1))})`});
+    st('c9-sw2',{opacity:(sw2>0&&sw2<1)?(1-sw2)*.8:0, transform:`scale(${lerp(.6,2.4,eo(sw2))})`});
+    const pi = pr(t,17.35,17.7); st('c9-pill',{opacity:clamp(pi*3), transform:`scale(${pi<=0?0:back(pi)})`});
+    const wh = pr(t,17.7,18.05); st('c9-what',{opacity:clamp(wh*2), transform:`translateY(${(1-eo(wh))*30}px)`, filter:`blur(${(1-wh)*5}px)`});
+    fl = Math.max(1-pr(t,W(31),W(31)+.22), 0)*(t>=W(31)?.55:0) + Math.max(1-pr(t,W(32),W(32)+.18),0)*(t>=W(32)?.3:0);
+  }
+  if (id==='c10'){
+    const c = pr(t,a+.05,a+.5); st('c10-card',{transform:`translateY(${(1-eo5(c))*900}px) rotate(${lerp(10,-1.5,eo5(c))}deg)`});
+    const m1='Bonjour ! Je veux mon site 🎄', n1=Math.round(pr(t,W(35)+.05,W(35)+.62)*[...m1].length); $('c10-t1').textContent=[...m1].slice(0,n1).join('');
+    const m2='+242 •• ••• •• ••', n2=Math.round(pr(t,W(38)-.1,W(38)+.24)*m2.length); $('c10-t2').textContent=m2.slice(0,n2);
+    const cs=document.querySelectorAll('.c10c'); const typing2 = t>=W(38)-.1;
+    cs[0].style.opacity = (!typing2 && Math.floor(t*3)%2===0)||(n1>0&&n1<[...m1].length)?1:0; cs[1].style.opacity = typing2 && (n2<m2.length || Math.floor(t*3)%2===0)?1:0;
+    st('c10-f1',{borderColor: !typing2 && t>W(35)?'#FF7A1A':'#E3DFD6'}); st('c10-f2',{borderColor: typing2?'#FF7A1A':'#E3DFD6'});
+    const hd = pr(t,W(38)+.1,W(38)+.36), press = pr(t,W(38)+.36,W(38)+.5), sent = t>W(38)+.45;
+    const away = eo(pr(t,W(38)+.5,W(38)+.72)); st('c10-hand',{opacity:clamp(hd*3), transform:`translate(${lerp(260,-210,eo5(hd)) + away*90}px, ${lerp(220,-120,eo5(hd)) + away*150}px) scale(${1-Math.sin(press*Math.PI)*.15})`});
+    st('c10-btn',{transform:`scale(${1-Math.sin(press*Math.PI)*.05})`, background: sent?'#0B1630':'#FF7A1A', color: sent?'#FF7A1A':'#0B1630'});
+    $('c10-btn').textContent = sent?'Envoyé ✓':'Envoyer';
+    st('c10-arc',{transform:`rotate(${lt*10}deg)`});
+  }
+  if (id==='c11'){
+    const o = eo5(pr(t,a,a+.5)); st('c11-photo',{transform:`translateY(${(1-o)*800}px) rotate(${lerp(4,-1.5,o)}deg)`});
+    const on = pr(t,W(40)-.25,W(40)-.1); st('c11-screen',{opacity: on}); st('c11-ans',{transform:`scale(${1+.12*Math.max(0,Math.sin(t*9))})`}); st('c11-glow',{opacity: on*(.7+.3*Math.sin(t*14)), transform:`scale(${1+.1*Math.sin(t*7)})`});
+    document.querySelectorAll('.c11r').forEach((r,k)=>{ const q = t<W(40)-.2 ? 0 : ((t-W(40)+.2)*1.3 + k/3)%1; st(r,{transform:`scale(${lerp(.3,1.9,q)})`, opacity: t<W(40)-.2?0:(1-q)}); });
+    const n = pr(t,W(40)-.05,W(40)+.35); st('c11-notif',{opacity:clamp(n*3), transform:`translateY(${(1-eo5(n))*-80}px) scale(${n<=0?0:lerp(.8,1,back(n))})`});
+    draw($('c11-line'), eo(pr(t,W(40)+.25,W(40)+.5))); st('c11-dot',{opacity:pr(t,W(40)+.45,W(40)+.5)});
+  }
+  if (id==='c12'){
+    const c = pr(t,a,a+.5); st('c12-cal',{transform:`translateY(${(1-eo5(c))*900}px) rotate(${lerp(-8,1,eo5(c)) + Math.sin(t*1.5)*.6}deg) scale(${1+punch(t,[W(46)])*.05})`});
+    document.querySelectorAll('.c12p').forEach(el=>{ const d=+el.dataset.d; if (d===25){ el.style.transform='none'; return; }
+      const t0 = a+.32, t1 = W(46)-.12; const tt = t0 + (d-15)*((t1-t0)/10); const p = pr(t,tt,tt+.22);
+      st(el,{transform:`translate(${-(.3*p+.7*ei(p))*820}px, ${-eo(p)*140}px) rotate(${-p*28}deg)`, opacity: 1-clamp((p-.42)/.38), boxShadow: p>0?'0 20px 40px rgba(11,22,48,.25)':'', display: p>=1?'none':'block'}); });
+    const bd = punch(t,[W(47)]); st('c12-band',{transform:`scale(${1+bd*.05})`, boxShadow: bd>0?`0 0 ${60*bd}px rgba(255,122,26,.8)`:'none'});
+    draw($('c12-ell'), eio(pr(t,W(47)+.05,W(47)+.55))); $('c12-ell').style.opacity = t>W(47)+.05?1:0;
+  }
+  if (id==='c13'){
+    document.querySelectorAll('.c13b').forEach((el,k)=>{ const x=pr(t,a+.05+k*.1,a+.35+k*.1); st(el,{transform:`scaleY(${x<=0?0:back(x)})`}); });
+    st('c13-dot',{transform:`scale(${elastic(pr(t,a+.4,a+.75))})`});
+    const w=eo5(pr(t,a+.45,a+.9)); st('c13-word',{opacity:w, letterSpacing:`${lerp(40,-6,w)}px`});
+    const s2=eo(pr(t,a+.75,a+1.1)); st('c13-sub',{opacity:s2, transform:`translateY(${(1-s2)*30}px)`});
+    const cd=pr(t,a+.95,a+1.45); st('c13-card',{opacity:clamp(cd*2), transform:`translateY(${(1-eo5(cd))*120}px) scale(${lerp(.94,1,eo5(cd))})`});
+    st('c13-price',{transform:`scale(${pop(t,a+1.25,.4)})`});
+    const c=pr(t,a+1.55,a+1.95); st('c13-cta',{opacity:clamp(c*3), transform:`scale(${(c<=0?0:back(c)) * (t>a+2.1 && t<28.4?1+Math.sin((t-a)*6)*.022:1)})`});
+    const c2=eo(pr(t,a+1.8,a+2.2)); st('c13-cta2',{opacity:c2, transform:`translateY(${(1-c2)*20}px)`});
+  }
+  st('flash',{opacity:fl});
+};
+
+if (!location.search.includes('render')){
+  const fit=()=>{ const s=Math.min(innerWidth/1080, innerHeight/1920); $('stage').style.transform=`scale(${s})`; }; addEventListener('resize',fit); fit();
+  const t0=performance.now(); const loop=()=>{ renderFrame(((performance.now()-t0)/1000)%DUR); requestAnimationFrame(loop); }; loop();
+} else renderFrame(0);
+</script>
+</body>
+</html>
